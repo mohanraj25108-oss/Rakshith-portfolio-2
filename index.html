@@ -1351,8 +1351,12 @@
 
       <!-- Bottom Credits Bar -->
       <div class="w-full pt-8 border-t border-neutral-900 flex flex-col md:flex-row items-center justify-between text-[10px] tracking-widest uppercase text-neutral-600 font-semibold gap-4">
-        <div>PORTFOLIO. ALL RIGHTS RESERVED</div>
-        <div>DESIGN BY RAKSHITH</div>
+        <div id="footer-copyright">PORTFOLIO. ALL RIGHTS RESERVED</div>
+        <div class="flex items-center gap-4">
+          <span id="footer-credit">DESIGN BY RAKSHITH</span>
+          <span class="text-neutral-800" aria-hidden="true">&bull;</span>
+          <a href="admin.html" class="hover:text-white transition" title="Admin Studio">ADMIN</a>
+        </div>
       </div>
 
     </div>
@@ -1426,7 +1430,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Contact Details Modal -->
+  <!-- MODAL: Contact Details Modal (Phone & Gmail only) -->
   <div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" onclick="if(event.target === this) closeContactModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
     <div id="contact-modal-card" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl transform scale-95 transition-transform duration-300">
       <div class="flex justify-between items-start border-b border-neutral-200 pb-4 mb-6">
@@ -1446,10 +1450,10 @@
             </span>
             <div class="min-w-0">
               <span class="block text-[10px] font-bold tracking-widest uppercase text-neutral-400">PHONE</span>
-              <a href="tel:+919538080120" class="block text-sm sm:text-base font-bold text-neutral-900 hover:text-[#DC2626] transition truncate">+91 9538080120</a>
+              <a id="contact-phone-link" href="tel:+919845992982" class="block text-sm sm:text-base font-bold text-neutral-900 hover:text-[#DC2626] transition truncate">+91 9845992982</a>
             </div>
           </div>
-          <button type="button" onclick="copyContactValue('+91 9538080120', 'Phone number')" class="shrink-0 px-3 py-1.5 rounded-full border border-neutral-300 bg-white text-[10px] font-bold tracking-wider uppercase text-neutral-700 hover:border-black hover:text-black transition">Copy</button>
+          <button id="contact-phone-copy" type="button" onclick="copyContactValue(document.getElementById('contact-phone-link').innerText, 'Phone number')" class="shrink-0 px-3 py-1.5 rounded-full border border-neutral-300 bg-white text-[10px] font-bold tracking-wider uppercase text-neutral-700 hover:border-black hover:text-black transition">Copy</button>
         </div>
 
         <!-- Gmail ID -->
@@ -1460,21 +1464,70 @@
             </span>
             <div class="min-w-0">
               <span class="block text-[10px] font-bold tracking-widest uppercase text-neutral-400">GMAIL</span>
-              <a href="mailto:rakshith3601@gmail.com" class="block text-sm sm:text-base font-bold text-neutral-900 hover:text-[#DC2626] transition truncate">rakshith3601@gmail.com</a>
+              <a id="contact-email-link" href="mailto:rakshith3601@gmail.com" class="block text-sm sm:text-base font-bold text-neutral-900 hover:text-[#DC2626] transition truncate">rakshith3601@gmail.com</a>
             </div>
           </div>
-          <button type="button" onclick="copyContactValue('rakshith3601@gmail.com', 'Gmail ID')" class="shrink-0 px-3 py-1.5 rounded-full border border-neutral-300 bg-white text-[10px] font-bold tracking-wider uppercase text-neutral-700 hover:border-black hover:text-black transition">Copy</button>
+          <button id="contact-email-copy" type="button" onclick="copyContactValue(document.getElementById('contact-email-link').innerText, 'Gmail ID')" class="shrink-0 px-3 py-1.5 rounded-full border border-neutral-300 bg-white text-[10px] font-bold tracking-wider uppercase text-neutral-700 hover:border-black hover:text-black transition">Copy</button>
         </div>
       </div>
 
       <div class="grid grid-cols-2 gap-3 mt-6">
-        <a href="tel:+919538080120" class="py-3 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-center text-xs font-bold tracking-widest uppercase transition">
+        <a id="contact-call-btn" href="tel:+919845992982" class="py-3 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-center text-xs font-bold tracking-widest uppercase transition">
           CALL NOW
         </a>
-        <a href="mailto:rakshith3601@gmail.com" class="py-3 rounded-full bg-black hover:bg-neutral-800 text-white text-center text-xs font-bold tracking-widest uppercase transition">
+        <a id="contact-mail-btn" href="mailto:rakshith3601@gmail.com" class="py-3 rounded-full bg-black hover:bg-neutral-800 text-white text-center text-xs font-bold tracking-widest uppercase transition">
           SEND EMAIL
         </a>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Service Inquiry Modal (Dedicated small page opened by INQUIRE ↗ buttons) -->
+  <div id="inquiry-modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-modal-title" onclick="if(event.target === this) closeInquiryModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+    <div id="inquiry-modal-card" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl transform scale-95 transition-transform duration-300 max-h-[90vh] overflow-y-auto no-scrollbar">
+      <div class="flex justify-between items-start border-b border-neutral-200 pb-4 mb-5">
+        <div>
+          <span class="text-[10px] font-bold tracking-widest uppercase text-[#DC2626]">START A PROJECT</span>
+          <h3 id="inquiry-modal-title" class="text-xl font-black uppercase text-neutral-900 mt-0.5">SEND AN INQUIRY</h3>
+        </div>
+        <button type="button" onclick="closeInquiryModal()" class="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-600 hover:border-black hover:text-black transition" aria-label="Close inquiry form">✕</button>
+      </div>
+
+      <form id="inquiry-form" class="space-y-4" onsubmit="window.submitPortfolioInquiry?.(event)">
+        <!-- Honeypot anti-spam field -->
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <div id="inquiry-form-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"></div>
+
+        <div>
+          <label for="inquiry-name" class="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1.5">Your Name *</label>
+          <input id="inquiry-name" name="name" type="text" required maxlength="120" placeholder="Enter your name" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black focus:ring-0 text-sm" />
+        </div>
+
+        <div>
+          <label for="inquiry-email" class="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1.5">Gmail ID *</label>
+          <input id="inquiry-email" name="email" type="email" required maxlength="254" placeholder="yourname@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black focus:ring-0 text-sm" />
+        </div>
+
+        <div>
+          <label for="inquiry-service" class="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1.5">Service *</label>
+          <select id="inquiry-service" name="service_interest" required class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black focus:ring-0 text-sm bg-white">
+            <option value="Graphic Design">Graphic Design</option>
+            <option value="Branding & Visual Identity">Branding &amp; Visual Identity</option>
+            <option value="Video Editing">Video Editing</option>
+            <option value="Creative Content Development">Creative Content Development</option>
+            <option value="OTHERS">OTHERS</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="inquiry-description" class="block text-[10px] font-bold uppercase tracking-wider text-neutral-600 mb-1.5">Description *</label>
+          <textarea id="inquiry-description" name="message" rows="4" required minlength="5" maxlength="4000" placeholder="Tell me about your project, goals, and timeline..." class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black focus:ring-0 text-sm"></textarea>
+        </div>
+
+        <button id="inquiry-submit-btn" type="submit" class="w-full py-3 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold tracking-widest uppercase transition">
+          Submit Inquiry
+        </button>
+      </form>
     </div>
   </div>
 
@@ -1593,20 +1646,47 @@
       }
     }
 
-    function bookSpecificService(serviceName) {
-      openContactModal();
-      const select = document.getElementById('contact-service');
-      if (select) {
-        const target = serviceName.toLowerCase();
-        for (let i = 0; i < select.options.length; i++) {
-          const optText = select.options[i].text.toLowerCase();
-          const optVal = select.options[i].value.toLowerCase();
-          if (optVal === target || optText === target || optText.includes(target) || optVal.includes(target)) {
-            select.selectedIndex = i;
-            break;
+    function openInquiryModal(serviceName) {
+      const modal = document.getElementById('inquiry-modal');
+      const card = document.getElementById('inquiry-modal-card');
+      const errBox = document.getElementById('inquiry-form-error');
+      if (errBox) errBox.classList.add('hidden');
+      if (!modal || !card) return;
+
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      card.classList.remove('scale-95');
+      card.classList.add('scale-100');
+
+      if (serviceName) {
+        const select = document.getElementById('inquiry-service');
+        if (select) {
+          const target = serviceName.toLowerCase();
+          for (let i = 0; i < select.options.length; i++) {
+            const optText = select.options[i].text.toLowerCase();
+            const optVal = select.options[i].value.toLowerCase();
+            if (optVal === target || optText === target || optText.includes(target) || optVal.includes(target)) {
+              select.selectedIndex = i;
+              break;
+            }
           }
         }
       }
+      setTimeout(() => document.getElementById('inquiry-name')?.focus(), 120);
+    }
+    window.openInquiryModal = openInquiryModal;
+
+    function closeInquiryModal() {
+      const modal = document.getElementById('inquiry-modal');
+      const card = document.getElementById('inquiry-modal-card');
+      if (!modal || !card) return;
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      card.classList.remove('scale-100');
+      card.classList.add('scale-95');
+    }
+    window.closeInquiryModal = closeInquiryModal;
+
+    function bookSpecificService(serviceName) {
+      openInquiryModal(serviceName);
     }
 
     // Modal Handlers
@@ -1722,6 +1802,11 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const inquiryModal = document.getElementById('inquiry-modal');
+        if (inquiryModal && !inquiryModal.classList.contains('pointer-events-none')) {
+          closeInquiryModal();
+          return;
+        }
         const contactModal = document.getElementById('contact-modal');
         if (contactModal && !contactModal.classList.contains('pointer-events-none')) {
           closeContactModal();
@@ -1924,11 +2009,58 @@
     }
   </script>
 
-  <!-- Works / Portfolio Showcase Initialization (3D Curved + Orbit + Spatial Card Carousels) -->
+  <!-- Works / Portfolio Showcase Initialization (Supabase-backed with static fallback) -->
   <script type="module">
     import { initCurvedLensCarousel } from './curved-lens-carousel.js';
     import { initOrbitCarousel } from './orbit-carousel.js';
     import { initSpatialCardCarousel } from './spatial-card-carousel.js';
+    import { fetchPortfolioBootstrap, submitContactInquiry } from './supabase-client.js';
+
+    function escapeHtmlSafe(val) {
+      return String(val ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    // Service inquiry form submission -> Supabase Edge Function `submit-contact`
+    window.submitPortfolioInquiry = async (event) => {
+      event.preventDefault();
+      const form = event.target;
+      const errBox = document.getElementById('inquiry-form-error');
+      const submitBtn = document.getElementById('inquiry-submit-btn');
+      if (errBox) errBox.classList.add('hidden');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      const fd = new FormData(form);
+      try {
+        await submitContactInquiry({
+          name: String(fd.get('name') || ''),
+          email: String(fd.get('email') || ''),
+          service_interest: String(fd.get('service_interest') || ''),
+          message: String(fd.get('message') || ''),
+          website: String(fd.get('website') || '')
+        });
+        form.reset();
+        window.closeInquiryModal?.();
+        window.showToast?.('Inquiry sent! Thank you — Rakshith will get back to you soon.');
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err.message || 'Could not send inquiry. Please try again.';
+          errBox.classList.remove('hidden');
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Inquiry';
+        }
+      }
+    };
 
     // Chapter 01 — Social Media Designs (4:5 creatives in CurvedLensCarousel)
     const SOCIAL_MEDIA_SLIDES = [
@@ -2264,17 +2396,169 @@
       return { open, close };
     }
 
-    function initWorksShowcase() {
+    function applySiteSettings(s) {
+      if (!s) return;
+      const phoneLink = document.getElementById('contact-phone-link');
+      const callBtn = document.getElementById('contact-call-btn');
+      if (s.contact_phone && phoneLink) {
+        const tel = `tel:${s.contact_phone.replace(/[^+\d]/g, '')}`;
+        phoneLink.textContent = s.contact_phone;
+        phoneLink.href = tel;
+        if (callBtn) callBtn.href = tel;
+      }
+      const emailLink = document.getElementById('contact-email-link');
+      const mailBtn = document.getElementById('contact-mail-btn');
+      if (s.contact_email && emailLink) {
+        emailLink.textContent = s.contact_email;
+        emailLink.href = `mailto:${s.contact_email}`;
+        if (mailBtn) mailBtn.href = `mailto:${s.contact_email}`;
+      }
+      const copyrightEl = document.getElementById('footer-copyright');
+      const creditEl = document.getElementById('footer-credit');
+      if (s.footer_copyright && copyrightEl) copyrightEl.textContent = s.footer_copyright;
+      if (s.footer_credit && creditEl) creditEl.textContent = s.footer_credit;
+
+      if (s.hero_portrait_url) {
+        const heroImg = document.querySelector('main img[fetchpriority="high"]');
+        if (heroImg && heroImg.src !== s.hero_portrait_url) heroImg.src = s.hero_portrait_url;
+      }
+      if (s.about_bg_url) {
+        const bgImg = document.querySelector('#sem-bg-img img');
+        if (bgImg && bgImg.src !== s.about_bg_url) bgImg.src = s.about_bg_url;
+      }
+      if (s.about_media_url) {
+        const m1 = document.getElementById('sem-media-img');
+        const m2 = document.getElementById('sem-media-blur');
+        if (m1 && m1.src !== s.about_media_url) m1.src = s.about_media_url;
+        if (m2 && m2.src !== s.about_media_url) m2.src = s.about_media_url;
+      }
+    }
+
+    function applyServices(services) {
+      if (!Array.isArray(services) || !services.length) return;
+      const list = document.querySelector('#services [role="list"]');
+      if (list) {
+        list.innerHTML = services.map((svc, idx) => {
+          const titleEsc = escapeHtmlSafe(svc.title);
+          const deliverables = Array.isArray(svc.deliverables) ? svc.deliverables.map((d) => d.toUpperCase()).join(', ') : '';
+          return `
+            <div id="service-${idx}" role="button" tabindex="0" aria-expanded="false" aria-controls="service-panel-${idx}" onclick="toggleService(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleService(${idx});}" class="accordion-item service-row w-full flex flex-col px-5 sm:px-8 md:px-10 py-5 sm:py-6 rounded-[28px] sm:rounded-[32px] cursor-pointer select-none">
+              <div class="flex items-center justify-between gap-3 sm:gap-6">
+                <span class="item-badge shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center text-[11px] sm:text-xs font-semibold tracking-wider">${escapeHtmlSafe(svc.service_number)}</span>
+                <span class="item-title flex-1 text-center text-xs sm:text-sm md:text-[15px] font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase leading-snug">${titleEsc}</span>
+                <span class="item-icon shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center" aria-hidden="true">
+                  <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                </span>
+              </div>
+              <div id="service-panel-${idx}" class="accordion-content">
+                <div class="accordion-content-inner">
+                  <div class="pt-5 sm:pt-6">
+                    <p class="accordion-desc text-xs sm:text-sm leading-relaxed max-w-2xl">${escapeHtmlSafe(svc.description)}</p>
+                    <div class="accordion-footer flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t pt-4 mt-5">
+                      <p class="accordion-deliverables text-[10px] sm:text-[11px] font-medium tracking-wider uppercase leading-relaxed">
+                        DELIVERABLES: ${escapeHtmlSafe(deliverables)}.
+                      </p>
+                      <a href="#contact" data-book-service="${titleEsc}" onclick="event.stopPropagation(); event.preventDefault(); bookSpecificService(this.dataset.bookService);" class="accordion-inquire shrink-0 self-start sm:self-end text-[11px] sm:text-xs font-bold tracking-widest uppercase border-b pb-0.5 whitespace-nowrap">INQUIRE ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Keep Inquiry modal service dropdown synced with live Supabase services + OTHERS option
+      const select = document.getElementById('inquiry-service');
+      if (select) {
+        const hasOthers = services.some((svc) => String(svc.title || '').trim().toUpperCase() === 'OTHERS');
+        select.innerHTML = services.map((svc) => {
+          const val = escapeHtmlSafe(svc.title);
+          return `<option value="${val}">${val}</option>`;
+        }).join('') + (hasOthers ? '' : '<option value="OTHERS">OTHERS</option>');
+      }
+    }
+
+    function applyChapterMeta(chapter, count) {
+      if (!chapter) return;
+      const sectionEl = document.getElementById(chapter.slug);
+      if (!sectionEl) return;
+      const heading = sectionEl.querySelector('h3');
+      if (heading && chapter.title) heading.textContent = chapter.title;
+      const desc = sectionEl.querySelector('p');
+      if (desc && chapter.subtitle) desc.textContent = chapter.subtitle;
+      const countChip = Array.from(sectionEl.querySelectorAll('span')).find((el) => /Works$/i.test(el.textContent.trim()));
+      if (countChip) countChip.textContent = `${String(count).padStart(2, '0')} Works`;
+    }
+
+    async function initWorksShowcase() {
       const socialEl = document.getElementById('social-media-carousel');
       const magEl = document.getElementById('magazine-orbit-carousel');
       const expoEl = document.getElementById('expo-spatial-carousel');
       const lightbox = initDesignLightbox();
 
+      let socialSlides = SOCIAL_MEDIA_SLIDES;
+      let magItems = MAGAZINE_ITEMS;
+      let expoItems = EXPO_ITEMS;
+      let chapterMap = {};
+
+      // Hydrate live content from Supabase Postgres; gracefully fall back to static arrays if offline
+      try {
+        const data = await fetchPortfolioBootstrap();
+        applySiteSettings(data.settings);
+        applyServices(data.services);
+        for (const ch of data.chapters || []) {
+          chapterMap[ch.slug] = ch;
+        }
+
+        const dbSocial = data.projectsByChapterSlug['social-media'];
+        if (Array.isArray(dbSocial) && dbSocial.length) {
+          socialSlides = dbSocial.map((p, i) => ({
+            kicker: p.kicker || `${String(i + 1).padStart(2, '0')} · ${p.client_name || 'Portfolio'}`,
+            title: p.title,
+            caption: p.caption || p.subtitle || '',
+            image: p.image_url,
+            alt: p.image_alt || p.title
+          }));
+          applyChapterMeta(chapterMap['social-media'], socialSlides.length);
+        }
+
+        const dbMag = data.projectsByChapterSlug['magazine-designs'];
+        if (Array.isArray(dbMag) && dbMag.length) {
+          magItems = dbMag.map((p) => ({
+            image: p.image_url,
+            title: p.title,
+            subtitle: p.subtitle || p.caption || '',
+            aspect: p.aspect_ratio || 1,
+            alt: p.image_alt || p.title
+          }));
+          applyChapterMeta(chapterMap['magazine-designs'], magItems.length);
+        }
+
+        const dbExpo = data.projectsByChapterSlug['expo-designs'];
+        if (Array.isArray(dbExpo) && dbExpo.length) {
+          expoItems = dbExpo.map((p) => ({
+            id: p.slug,
+            image: p.image_url,
+            title: p.title,
+            subtitle: p.subtitle || p.caption || '',
+            aspect: p.aspect_ratio || 16 / 9,
+            fit: p.fit_mode || 'cover',
+            ...(p.card_bg ? { bg: p.card_bg } : {}),
+            ...(p.card_pad ? { pad: p.card_pad } : {}),
+            imageAlt: p.image_alt || p.title
+          }));
+          applyChapterMeta(chapterMap['expo-designs'], expoItems.length);
+        }
+      } catch (err) {
+        console.warn('[RAKSHSTUDIO] Using built-in fallback portfolio data:', err?.message || err);
+      }
+
       if (socialEl) {
         window.socialMediaCarouselInstance = initCurvedLensCarousel(socialEl, {
-          slides: SOCIAL_MEDIA_SLIDES,
+          slides: socialSlides,
           label: '01 · Social Media Designs',
-          hint: 'Click center to view · Drag to wander',
+          hint: chapterMap['social-media']?.carousel_hint || 'Click center to view · Drag to wander',
           bend: 0.55,
           background: '#0e0e10',
           ink: '#f3ede4',
@@ -2282,7 +2566,7 @@
           onSelect: (index) => {
             const inst = window.socialMediaCarouselInstance;
             lightbox?.open({
-              items: SOCIAL_MEDIA_SLIDES,
+              items: socialSlides,
               index,
               label: '01 · Social Media Designs',
               onStep: (i) => inst?.goToIndex(i)
@@ -2293,15 +2577,15 @@
 
       if (magEl) {
         window.magazineOrbitCarouselInstance = initOrbitCarousel(magEl, {
-          items: MAGAZINE_ITEMS,
+          items: magItems,
           interval: 4000,
           label: '02 · Magazine Designs',
-          hint: 'Click front cover to inspect',
+          hint: chapterMap['magazine-designs']?.carousel_hint || 'Click front cover to inspect',
           onSelect: (index) => {
             const inst = window.magazineOrbitCarouselInstance;
             inst?.setExternalPause(true);
             lightbox?.open({
-              items: MAGAZINE_ITEMS,
+              items: magItems,
               index,
               label: '02 · Magazine Designs',
               onStep: (i) => inst?.goToItem(i),
@@ -2313,18 +2597,18 @@
 
       if (expoEl) {
         window.expoSpatialCarouselInstance = initSpatialCardCarousel(expoEl, {
-          items: EXPO_ITEMS,
+          items: expoItems,
           theme: 'dark',
           autoPlay: true,
           interval: 2600,
           pauseOnHover: true,
           label: '03 · Expo Designs',
-          hint: 'Click center to view · Drag or arrows',
+          hint: chapterMap['expo-designs']?.carousel_hint || 'Click center to view · Drag or arrows',
           onSelect: (index) => {
             const inst = window.expoSpatialCarouselInstance;
             inst?.setExternalPause(true);
             lightbox?.open({
-              items: EXPO_ITEMS,
+              items: expoItems,
               index,
               label: '03 · Expo Designs',
               onStep: (i) => inst?.selectIndex(i),

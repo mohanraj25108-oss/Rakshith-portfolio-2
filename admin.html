@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>RAKSHSTUDIO — Admin Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #FAFAFA;
+      color: #111;
+    }
+    .tab-btn.active {
+      background: #0D0D0D;
+      color: #FFFFFF;
+      border-color: #0D0D0D;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- AUTH VIEW -->
+  <main id="auth-view" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white border border-neutral-200 rounded-3xl p-8 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.16)]">
+      <div class="flex items-center justify-between mb-6">
+        <a href="index.html" class="font-extrabold text-xl tracking-tight">
+          <span class="text-[#DC2626]">RAKSH</span><span class="text-black">STUDIO</span><span class="inline-block w-2 h-2 bg-black rounded-full ml-1"></span>
+        </a>
+        <span class="text-[10px] font-bold tracking-[0.2em] uppercase px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-600">ADMIN</span>
+      </div>
+
+      <h1 class="text-2xl font-black uppercase tracking-tight mb-2">Studio Sign In</h1>
+      <p class="text-xs text-neutral-500 leading-relaxed mb-6">
+        Sign in with your Supabase administrator account to manage portfolio projects, media storage, services, experience, and inquiries.
+      </p>
+
+      <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"></div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="login-email" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Email</label>
+          <input id="login-email" type="email" required autocomplete="email" placeholder="rakshith3601@gmail.com"
+                 class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:ring-0 focus:border-black" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Password</label>
+          <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••"
+                 class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:ring-0 focus:border-black" />
+        </div>
+        <button id="login-btn" type="submit"
+                class="w-full py-3 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-widest transition">
+          Sign In
+        </button>
+      </form>
+
+      <div id="not-admin-box" class="hidden mt-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-3">
+        <p class="text-xs text-amber-900 font-semibold">Signed in, but this account does not have the <code>admin</code> role in <code>app_metadata</code>.</p>
+        <p class="text-[11px] text-amber-800 leading-relaxed">
+          Promote your user in the Supabase SQL Editor:
+        </p>
+        <pre class="text-[10px] bg-white border border-amber-200 rounded-lg p-2.5 overflow-x-auto text-neutral-800">update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+where email = 'YOUR_EMAIL';</pre>
+        <button id="not-admin-signout" type="button" class="text-[11px] font-bold uppercase tracking-wider text-amber-900 underline">
+          Sign out
+        </button>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-neutral-100 flex items-center justify-between text-[11px] text-neutral-500">
+        <a href="index.html" class="hover:text-black font-semibold">&larr; Back to Portfolio</a>
+        <span class="font-mono text-[10px]">Supabase Auth</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-[#FAFAFA]/90 backdrop-blur-md border-b border-neutral-200">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <a href="index.html" class="font-extrabold text-lg tracking-tight">
+            <span class="text-[#DC2626]">RAKSH</span><span class="text-black">STUDIO</span>
+          </a>
+          <span class="h-4 w-px bg-neutral-300"></span>
+          <span class="text-[11px] font-bold tracking-[0.2em] uppercase text-neutral-500">Admin Studio</span>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span id="admin-user-email" class="hidden sm:inline text-xs font-medium text-neutral-500"></span>
+          <a href="index.html" target="_blank" rel="noopener"
+             class="px-3.5 py-2 rounded-full border border-neutral-300 bg-white hover:border-black text-[11px] font-bold uppercase tracking-wider transition">
+            View Site ↗
+          </a>
+          <button id="signout-btn" type="button"
+                  class="px-3.5 py-2 rounded-full bg-neutral-900 hover:bg-neutral-700 text-white text-[11px] font-bold uppercase tracking-wider transition">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <!-- Nav Tabs -->
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pb-3 flex items-center gap-2 overflow-x-auto">
+        <button data-tab="projects" class="tab-btn active shrink-0 px-4 py-2 rounded-full border border-neutral-300 bg-white text-[11px] font-bold uppercase tracking-wider transition">Projects</button>
+        <button data-tab="inquiries" class="tab-btn shrink-0 px-4 py-2 rounded-full border border-neutral-300 bg-white text-[11px] font-bold uppercase tracking-wider transition">
+          Inquiries <span id="tab-new-count" class="hidden ml-1 px-1.5 py-0.5 rounded-full bg-[#DC2626] text-white text-[10px]">0</span>
+        </button>
+        <button data-tab="storage" class="tab-btn shrink-0 px-4 py-2 rounded-full border border-neutral-300 bg-white text-[11px] font-bold uppercase tracking-wider transition">Storage</button>
+        <button data-tab="experience" class="tab-btn shrink-0 px-4 py-2 rounded-full border border-neutral-300 bg-white text-[11px] font-bold uppercase tracking-wider transition">Experience</button>
+        <button data-tab="services" class="tab-btn shrink-0 px-4 py-2 rounded-full border border-neutral-300 bg-white text-[11px] font-bold uppercase tracking-wider transition">Services</button>
+        <button data-tab="settings" class="tab-btn shrink-0 px-4 py-2 rounded-full border border-neutral-300 bg-white text-[11px] font-bold uppercase tracking-wider transition">Site Settings</button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-6 space-y-6">
+      <!-- Stats Row -->
+      <section class="grid grid-cols-2 md:grid-cols-5 gap-3">
+        <div class="bg-white border border-neutral-200 rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Projects</div>
+          <div id="stat-projects" class="text-2xl font-black mt-1">—</div>
+        </div>
+        <div class="bg-white border border-neutral-200 rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Published</div>
+          <div id="stat-published" class="text-2xl font-black mt-1">—</div>
+        </div>
+        <div class="bg-white border border-neutral-200 rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">New Inquiries</div>
+          <div id="stat-inquiries" class="text-2xl font-black text-[#DC2626] mt-1">—</div>
+        </div>
+        <div class="bg-white border border-neutral-200 rounded-2xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Experience</div>
+          <div id="stat-experience" class="text-2xl font-black mt-1">—</div>
+        </div>
+        <div class="bg-white border border-neutral-200 rounded-2xl p-4 col-span-2 md:col-span-1">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-neutral-400">Services</div>
+          <div id="stat-services" class="text-2xl font-black mt-1">—</div>
+        </div>
+      </section>
+
+      <!-- TAB: PROJECTS -->
+      <section id="panel-projects" class="tab-panel space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="project-chapter-filter" class="px-4 py-2 rounded-full border border-neutral-300 bg-white text-xs font-semibold">
+              <option value="all">All Chapters</option>
+            </select>
+            <button id="refresh-projects-btn" type="button" class="px-3.5 py-2 rounded-full border border-neutral-300 bg-white hover:border-black text-[11px] font-bold uppercase tracking-wider">Refresh</button>
+          </div>
+          <button id="new-project-btn" type="button" class="px-5 py-2.5 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider transition">
+            + Add Project
+          </button>
+        </div>
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB: INQUIRIES -->
+      <section id="panel-inquiries" class="tab-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <select id="inquiry-status-filter" class="px-4 py-2 rounded-full border border-neutral-300 bg-white text-xs font-semibold">
+            <option value="all">All Statuses</option>
+            <option value="new">New</option>
+            <option value="read">Read</option>
+            <option value="replied">Replied</option>
+            <option value="archived">Archived</option>
+          </select>
+          <button id="refresh-inquiries-btn" type="button" class="px-3.5 py-2 rounded-full border border-neutral-300 bg-white hover:border-black text-[11px] font-bold uppercase tracking-wider">Refresh</button>
+        </div>
+        <div id="inquiries-list" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB: STORAGE -->
+      <section id="panel-storage" class="tab-panel hidden space-y-5">
+        <div class="bg-white border border-neutral-200 rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="text-base font-black uppercase tracking-tight">One-Click Asset Migration</h2>
+            <p class="text-xs text-neutral-500 max-w-2xl">
+              Upload all local portfolio images currently referenced under <code>assets/</code> into the Supabase <code>portfolio-media</code> bucket and automatically switch database URLs to the live Supabase CDN. Run this while viewing Admin Studio from your local server (<code>npm start</code>).
+            </p>
+          </div>
+          <button id="migrate-assets-btn" type="button" class="shrink-0 px-5 py-2.5 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition">
+            Migrate Local Assets → Storage
+          </button>
+        </div>
+
+        <div id="migrate-progress" class="hidden bg-neutral-900 text-neutral-100 rounded-2xl p-4 text-xs font-mono max-h-48 overflow-y-auto space-y-1"></div>
+
+        <div class="bg-white border border-neutral-200 rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="storage-bucket-select" class="px-4 py-2 rounded-full border border-neutral-300 bg-white text-xs font-semibold">
+                <option value="portfolio-media">portfolio-media (Public)</option>
+                <option value="portfolio-archives">portfolio-archives (Private)</option>
+              </select>
+              <select id="storage-folder-select" class="px-4 py-2 rounded-full border border-neutral-300 bg-white text-xs font-semibold">
+                <option value="social-media">social-media/</option>
+                <option value="magazine">magazine/</option>
+                <option value="expo-exhibition">expo-exhibition/</option>
+                <option value="brand">brand/</option>
+                <option value="uploads">uploads/</option>
+                <option value="">(root)</option>
+              </select>
+              <button id="refresh-storage-btn" type="button" class="px-3.5 py-2 rounded-full border border-neutral-300 bg-white hover:border-black text-[11px] font-bold uppercase tracking-wider">Refresh</button>
+            </div>
+            <label class="cursor-pointer px-5 py-2.5 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider transition">
+              Upload Files
+              <input id="storage-upload-input" type="file" multiple class="hidden" />
+            </label>
+          </div>
+          <div id="storage-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- TAB: EXPERIENCE -->
+      <section id="panel-experience" class="tab-panel hidden space-y-5">
+        <div class="flex justify-end">
+          <button id="new-exp-btn" type="button" class="px-5 py-2.5 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider transition">
+            + Add Experience
+          </button>
+        </div>
+        <div id="experience-list" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB: SERVICES -->
+      <section id="panel-services" class="tab-panel hidden space-y-5">
+        <div class="flex justify-end">
+          <button id="new-service-btn" type="button" class="px-5 py-2.5 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-bold uppercase tracking-wider transition">
+            + Add Service
+          </button>
+        </div>
+        <div id="services-list" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB: SITE SETTINGS -->
+      <section id="panel-settings" class="tab-panel hidden">
+        <form id="settings-form" class="bg-white border border-neutral-200 rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex items-center justify-between border-b border-neutral-100 pb-4">
+            <h2 class="text-lg font-black uppercase tracking-tight">Site Settings</h2>
+            <button type="submit" class="px-6 py-2.5 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition">
+              Save Changes
+            </button>
+          </div>
+          <div id="settings-fields" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- GENERIC EDITOR MODAL -->
+  <div id="editor-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-neutral-200 pb-4 mb-5">
+        <h3 id="editor-title" class="text-lg font-black uppercase tracking-tight">Edit Item</h3>
+        <button id="editor-close" type="button" class="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center hover:border-black">✕</button>
+      </div>
+      <form id="editor-form" class="space-y-4"></form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase, getPublicMediaUrl } from './supabase-client.js';
+    import { STORAGE_BUCKET_MEDIA, STORAGE_BUCKET_ARCHIVES } from './supabase-config.js';
+
+    const state = {
+      user: null,
+      chapters: [],
+      projects: [],
+      inquiries: [],
+      experience: [],
+      services: [],
+      settings: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function slugify(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 64) || `item-${Date.now()}`;
+    }
+
+    function toast(msg, type = 'info') {
+      const container = $('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-600 border-red-500' : type === 'success' ? 'bg-emerald-700 border-emerald-600' : 'bg-black border-neutral-700';
+      el.className = `${bg} text-white px-5 py-3 rounded-full text-xs font-semibold shadow-2xl border transition-all duration-300 translate-y-3 opacity-0 pointer-events-auto`;
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('translate-y-3', 'opacity-0'));
+      setTimeout(() => {
+        el.classList.add('translate-y-3', 'opacity-0');
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function isAdminUser(user) {
+      return user?.app_metadata?.role === 'admin';
+    }
+
+    async function handleSession(session) {
+      const user = session?.user || null;
+      state.user = user;
+
+      if (!user) {
+        $('auth-view').classList.remove('hidden');
+        $('app-view').classList.add('hidden');
+        $('not-admin-box').classList.add('hidden');
+        return;
+      }
+
+      if (!isAdminUser(user)) {
+        $('auth-view').classList.remove('hidden');
+        $('app-view').classList.add('hidden');
+        $('not-admin-box').classList.remove('hidden');
+        return;
+      }
+
+      $('not-admin-box').classList.add('hidden');
+      $('auth-view').classList.add('hidden');
+      $('app-view').classList.remove('hidden');
+      $('admin-user-email').textContent = user.email || '';
+      await loadAllData();
+    }
+
+    async function loadAllData() {
+      try {
+        const [chRes, pRes, iRes, eRes, sRes, setRes] = await Promise.all([
+          supabase.from('project_chapters').select('*').order('sort_order'),
+          supabase.from('projects').select('*').order('sort_order'),
+          supabase.from('contact_inquiries').select('*').order('created_at', { ascending: false }),
+          supabase.from('experience_chapters').select('*').order('sort_order'),
+          supabase.from('services').select('*').order('sort_order'),
+          supabase.from('site_settings').select('*').eq('id', 1).maybeSingle()
+        ]);
+
+        for (const r of [chRes, pRes, iRes, eRes, sRes, setRes]) {
+          if (r.error) throw r.error;
+        }
+
+        state.chapters = chRes.data || [];
+        state.projects = pRes.data || [];
+        state.inquiries = iRes.data || [];
+        state.experience = eRes.data || [];
+        state.services = sRes.data || [];
+        state.settings = setRes.data || null;
+
+        updateStats();
+        populateChapterFilter();
+        renderProjects();
+        renderInquiries();
+        renderExperience();
+        renderServices();
+        renderSettingsForm();
+      } catch (err) {
+        toast(err.message || 'Failed to load data', 'error');
+      }
+    }
+
+    function updateStats() {
+      const pubCount = state.projects.filter((p) => p.is_published).length;
+      const newCount = state.inquiries.filter((i) => i.status === 'new').length;
+      $('stat-projects').textContent = state.projects.length;
+      $('stat-published').textContent = pubCount;
+      $('stat-inquiries').textContent = newCount;
+      $('stat-experience').textContent = state.experience.length;
+      $('stat-services').textContent = state.services.length;
+
+      const badge = $('tab-new-count');
+      badge.textContent = newCount;
+      badge.classList.toggle('hidden', newCount === 0);
+    }
+
+    function populateChapterFilter() {
+      const select = $('project-chapter-filter');
+      const current = select.value;
+      select.innerHTML = `<option value="all">All Chapters (${state.projects.length})</option>` +
+        state.chapters.map((c) => {
+          const count = state.projects.filter((p) => p.chapter_id === c.id).length;
+          return `<option value="${escapeHtml(c.id)}">${escapeHtml(c.chapter_number)} · ${escapeHtml(c.title)} (${count})</option>`;
+        }).join('');
+      if (current && Array.from(select.options).some((o) => o.value === current)) {
+        select.value = current;
+      }
+    }
+
+    function renderProjects() {
+      const filter = $('project-chapter-filter').value;
+      const chMap = new Map(state.chapters.map((c) => [c.id, c]));
+      const items = filter === 'all' ? state.projects : state.projects.filter((p) => p.chapter_id === filter);
+
+      if (!items.length) {
+        $('projects-grid').innerHTML = `<div class="col-span-full bg-white border border-dashed border-neutral-300 rounded-3xl p-12 text-center text-sm text-neutral-500">No projects in this chapter yet.</div>`;
+        return;
+      }
+
+      $('projects-grid').innerHTML = items.map((p) => {
+        const ch = chMap.get(p.chapter_id);
+        const isCloud = /^https?:\/\//i.test(p.image_url);
+        return `
+          <article class="bg-white border border-neutral-200 rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative aspect-[16/10] bg-neutral-100 overflow-hidden">
+              <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.image_alt)}" class="w-full h-full object-cover" />
+              <div class="absolute top-2.5 left-2.5 flex gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${p.is_published ? 'bg-black/80 text-white' : 'bg-amber-500 text-white'}">${p.is_published ? 'Live' : 'Draft'}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${isCloud ? 'bg-emerald-600 text-white' : 'bg-white/90 text-neutral-700'}">${isCloud ? 'CDN' : 'Local'}</span>
+              </div>
+              <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-mono font-bold">#${p.sort_order}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-[10px] font-bold tracking-wider uppercase text-neutral-400">${escapeHtml(ch?.title || '')}</div>
+                <h3 class="text-sm font-extrabold uppercase tracking-tight mt-0.5">${escapeHtml(p.title)}</h3>
+                <p class="text-xs text-neutral-500 line-clamp-2 mt-1">${escapeHtml(p.subtitle || p.caption || '')}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-neutral-100 gap-2">
+                <button data-edit-project="${escapeHtml(p.id)}" class="px-3.5 py-1.5 rounded-full border border-neutral-300 hover:border-black text-[11px] font-bold uppercase tracking-wider">Edit</button>
+                <button data-delete-project="${escapeHtml(p.id)}" class="px-3.5 py-1.5 rounded-full border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-bold uppercase tracking-wider">Delete</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-edit-project]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = state.projects.find((p) => p.id === btn.dataset.editProject);
+          if (item) openProjectEditor(item);
+        });
+      });
+      document.querySelectorAll('[data-delete-project]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const item = state.projects.find((p) => p.id === btn.dataset.deleteProject);
+          if (!item || !confirm(`Delete "${item.title}"?`)) return;
+          const { error } = await supabase.from('projects').delete().eq('id', item.id);
+          if (error) return toast(error.message, 'error');
+          if (item.storage_path && /^https?:\/\//i.test(item.image_url)) {
+            await supabase.storage.from(STORAGE_BUCKET_MEDIA).remove([item.storage_path]);
+          }
+          toast('Project deleted', 'success');
+          await loadAllData();
+        });
+      });
+    }
+
+    function openEditor(title, html, onSubmit) {
+      $('editor-title').textContent = title;
+      const form = $('editor-form');
+      form.innerHTML = html;
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          await onSubmit(new FormData(form), form);
+        } catch (err) {
+          toast(err.message || 'Save failed', 'error');
+        }
+      };
+      const modal = $('editor-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditor() {
+      const modal = $('editor-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function readImageAspect(file) {
+      return new Promise((resolve) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const ratio = img.naturalHeight ? Number((img.naturalWidth / img.naturalHeight).toFixed(4)) : null;
+          URL.revokeObjectURL(url);
+          resolve(ratio);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(null);
+        };
+        img.src = url;
+      });
+    }
+
+    function openProjectEditor(item = null) {
+      const isNew = !item;
+      const chapterOptions = state.chapters.map((c) =>
+        `<option value="${escapeHtml(c.id)}" ${item?.chapter_id === c.id ? 'selected' : ''}>${escapeHtml(c.chapter_number)} · ${escapeHtml(c.title)}</option>`
+      ).join('');
+
+      openEditor(isNew ? 'Add Project' : 'Edit Project', `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Chapter</label>
+            <select name="chapter_id" required class="w-full rounded-xl border-neutral-300 text-sm">${chapterOptions}</select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Sort Order</label>
+            <input name="sort_order" type="number" value="${escapeHtml(item?.sort_order ?? state.projects.length + 1)}" class="w-full rounded-xl border-neutral-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Title</label>
+            <input name="title" required value="${escapeHtml(item?.title || '')}" class="w-full rounded-xl border-neutral-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Slug</label>
+            <input name="slug" value="${escapeHtml(item?.slug || '')}" placeholder="auto-generated if blank" class="w-full rounded-xl border-neutral-300 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Client Name</label>
+            <input name="client_name" value="${escapeHtml(item?.client_name || '')}" class="w-full rounded-xl border-neutral-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Kicker (Social Media Carousel)</label>
+            <input name="kicker" value="${escapeHtml(item?.kicker || '')}" placeholder="e.g. 01 · Posiflex · Product Launch" class="w-full rounded-xl border-neutral-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Subtitle / Caption</label>
+            <input name="subtitle" value="${escapeHtml(item?.subtitle || '')}" class="w-full rounded-xl border-neutral-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Description / Detailed Caption</label>
+            <textarea name="caption" rows="2" class="w-full rounded-xl border-neutral-300 text-sm">${escapeHtml(item?.caption || '')}</textarea>
+          </div>
+          <div class="sm:col-span-2 p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="block text-[11px] font-bold uppercase tracking-wider">Image Upload (to Supabase Storage)</label>
+              <input id="editor-file-input" type="file" accept="image/*" class="text-xs" />
+            </div>
+            <input name="image_url" required value="${escapeHtml(item?.image_url || '')}" placeholder="Auto-filled on upload, or paste URL/path" class="w-full rounded-xl border-neutral-300 text-xs font-mono" />
+            <input name="storage_path" value="${escapeHtml(item?.storage_path || '')}" placeholder="Storage path (optional)" class="w-full rounded-xl border-neutral-300 text-xs font-mono" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Image Alt Text</label>
+            <input name="image_alt" required value="${escapeHtml(item?.image_alt || '')}" class="w-full rounded-xl border-neutral-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Aspect Ratio (width/height)</label>
+            <input name="aspect_ratio" type="number" step="0.0001" value="${escapeHtml(item?.aspect_ratio ?? '')}" class="w-full rounded-xl border-neutral-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Fit Mode</label>
+            <select name="fit_mode" class="w-full rounded-xl border-neutral-300 text-sm">
+              <option value="cover" ${item?.fit_mode === 'cover' ? 'selected' : ''}>cover</option>
+              <option value="contain" ${item?.fit_mode === 'contain' ? 'selected' : ''}>contain</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Card Background (optional)</label>
+            <input name="card_bg" value="${escapeHtml(item?.card_bg || '')}" placeholder="#FFFFFF" class="w-full rounded-xl border-neutral-300 text-sm font-mono" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">Card Padding (optional)</label>
+            <input name="card_pad" value="${escapeHtml(item?.card_pad || '')}" placeholder="8px" class="w-full rounded-xl border-neutral-300 text-sm font-mono" />
+          </div>
+          <div class="sm:col-span-2 flex items-center gap-6 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs font-bold uppercase"><input type="checkbox" name="is_published" ${item?.is_published !== false ? 'checked' : ''} class="rounded border-neutral-300 text-black" /> Published</label>
+            <label class="inline-flex items-center gap-2 text-xs font-bold uppercase"><input type="checkbox" name="is_featured" ${item?.is_featured ? 'checked' : ''} class="rounded border-neutral-300 text-black" /> Featured</label>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-4 border-t border-neutral-100">
+          <button type="button" id="editor-cancel-btn" class="px-5 py-2.5 rounded-full border border-neutral-300 text-xs font-bold uppercase">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-black text-white text-xs font-bold uppercase tracking-wider">${isNew ? 'Create Project' : 'Save Changes'}</button>
+        </div>
+      `, async (fd, form) => {
+        const chapterId = fd.get('chapter_id');
+        const chapter = state.chapters.find((c) => c.id === chapterId);
+        const fileInput = form.querySelector('#editor-file-input');
+        let imageUrl = String(fd.get('image_url') || '').trim();
+        let storagePath = String(fd.get('storage_path') || '').trim() || null;
+        let aspectRatio = fd.get('aspect_ratio') ? Number(fd.get('aspect_ratio')) : null;
+
+        if (fileInput?.files?.[0]) {
+          const file = fileInput.files[0];
+          const folder = chapter?.slug === 'expo-designs' ? 'expo-exhibition' : chapter?.slug === 'magazine-designs' ? 'magazine' : 'social-media';
+          const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+          const safeName = `${slugify(fd.get('title'))}-${Date.now()}.${ext}`;
+          const targetPath = `${folder}/${safeName}`;
+          const { error: upErr } = await supabase.storage.from(STORAGE_BUCKET_MEDIA).upload(targetPath, file, { upsert: true, contentType: file.type });
+          if (upErr) throw upErr;
+          imageUrl = getPublicMediaUrl(targetPath);
+          storagePath = targetPath;
+          if (!aspectRatio) aspectRatio = await readImageAspect(file);
+        }
+
+        const payload = {
+          chapter_id: chapterId,
+          slug: String(fd.get('slug') || '').trim() || slugify(fd.get('title')),
+          kicker: String(fd.get('kicker') || '').trim() || null,
+          title: String(fd.get('title') || '').trim(),
+          subtitle: String(fd.get('subtitle') || '').trim() || null,
+          caption: String(fd.get('caption') || '').trim() || null,
+          image_url: imageUrl,
+          storage_path: storagePath,
+          image_alt: String(fd.get('image_alt') || '').trim(),
+          aspect_ratio: aspectRatio,
+          fit_mode: fd.get('fit_mode') === 'contain' ? 'contain' : 'cover',
+          card_bg: String(fd.get('card_bg') || '').trim() || null,
+          card_pad: String(fd.get('card_pad') || '').trim() || null,
+          client_name: String(fd.get('client_name') || '').trim() || null,
+          sort_order: Number(fd.get('sort_order') || 0),
+          is_published: form.querySelector('[name="is_published"]').checked,
+          is_featured: form.querySelector('[name="is_featured"]').checked
+        };
+
+        const { error } = isNew
+          ? await supabase.from('projects').insert(payload)
+          : await supabase.from('projects').update(payload).eq('id', item.id);
+        if (error) throw error;
+
+        closeEditor();
+        toast(isNew ? 'Project created!' : 'Project updated!', 'success');
+        await loadAllData();
+      });
+
+      $('editor-cancel-btn')?.addEventListener('click', closeEditor);
+    }
+
+    function renderInquiries() {
+      const filter = $('inquiry-status-filter').value;
+      const items = filter === 'all' ? state.inquiries : state.inquiries.filter((i) => i.status === filter);
+      if (!items.length) {
+        $('inquiries-list').innerHTML = `<div class="bg-white border border-dashed border-neutral-300 rounded-3xl p-12 text-center text-sm text-neutral-500">No inquiries found.</div>`;
+        return;
+      }
+
+      const badgeColor = {
+        new: 'bg-red-100 text-red-700',
+        read: 'bg-neutral-100 text-neutral-700',
+        replied: 'bg-emerald-100 text-emerald-700',
+        archived: 'bg-neutral-200 text-neutral-500'
+      };
+
+      $('inquiries-list').innerHTML = items.map((i) => `
+        <div class="bg-white border border-neutral-200 rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm font-extrabold">${escapeHtml(i.name)}</h3>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${badgeColor[i.status] || 'bg-neutral-100'}">${escapeHtml(i.status)}</span>
+                ${i.service_interest ? `<span class="px-2 py-0.5 rounded-full border border-neutral-200 text-[10px] font-semibold uppercase text-neutral-600">${escapeHtml(i.service_interest)}</span>` : ''}
+              </div>
+              <div class="text-xs text-neutral-500 mt-1 flex flex-wrap gap-x-3 gap-y-1">
+                <a href="mailto:${escapeHtml(i.email)}" class="hover:text-black underline">${escapeHtml(i.email)}</a>
+                ${i.phone ? `<span>${escapeHtml(i.phone)}</span>` : ''}
+                ${i.budget_range ? `<span>Budget: ${escapeHtml(i.budget_range)}</span>` : ''}
+                <span>${new Date(i.created_at).toLocaleString()}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <select data-inq-status="${escapeHtml(i.id)}" class="rounded-full border-neutral-300 text-[11px] font-bold uppercase py-1.5 pl-3 pr-7">
+                ${['new', 'read', 'replied', 'archived'].map((s) => `<option value="${s}" ${i.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+              <a href="mailto:${escapeHtml(i.email)}?subject=${encodeURIComponent('Re: Your portfolio inquiry')}" class="px-3.5 py-1.5 rounded-full bg-black text-white text-[11px] font-bold uppercase">Reply</a>
+              <button data-delete-inq="${escapeHtml(i.id)}" class="px-3 py-1.5 rounded-full border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-bold uppercase">Delete</button>
+            </div>
+          </div>
+          <p class="text-sm text-neutral-800 whitespace-pre-wrap bg-neutral-50 border border-neutral-100 rounded-xl p-3.5">${escapeHtml(i.message)}</p>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-inq-status]').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          const { error } = await supabase.from('contact_inquiries').update({ status: sel.value }).eq('id', sel.dataset.inqStatus);
+          if (error) return toast(error.message, 'error');
+          toast('Status updated', 'success');
+          await loadAllData();
+        });
+      });
+
+      document.querySelectorAll('[data-delete-inq]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Delete this inquiry?')) return;
+          const { error } = await supabase.from('contact_inquiries').delete().eq('id', btn.dataset.deleteInq);
+          if (error) return toast(error.message, 'error');
+          toast('Inquiry deleted', 'success');
+          await loadAllData();
+        });
+      });
+    }
+
+    async function loadStorageFiles() {
+      const bucket = $('storage-bucket-select').value;
+      const folder = $('storage-folder-select').value;
+      const { data, error } = await supabase.storage.from(bucket).list(folder, { limit: 100, sortBy: { column: 'name', order: 'asc' } });
+      if (error) return toast(error.message, 'error');
+
+      const files = (data || []).filter((f) => f.id);
+      if (!files.length) {
+        $('storage-grid').innerHTML = `<div class="col-span-full text-center py-10 text-xs text-neutral-500">No files in <code>${escapeHtml(bucket)}/${escapeHtml(folder)}</code> yet.</div>`;
+        return;
+      }
+
+      $('storage-grid').innerHTML = files.map((f) => {
+        const fullPath = folder ? `${folder}/${f.name}` : f.name;
+        const isPublic = bucket === STORAGE_BUCKET_MEDIA;
+        const pubUrl = isPublic ? getPublicMediaUrl(fullPath) : '';
+        const sizeKb = f.metadata?.size ? `${(f.metadata.size / 1024).toFixed(1)} KB` : '';
+        return `
+          <div class="border border-neutral-200 rounded-2xl overflow-hidden bg-neutral-50 flex flex-col">
+            <div class="aspect-square bg-neutral-100 flex items-center justify-center overflow-hidden">
+              ${isPublic
+                ? `<img src="${escapeHtml(pubUrl)}" alt="${escapeHtml(f.name)}" class="w-full h-full object-cover" />`
+                : `<span class="text-xs font-mono uppercase text-neutral-500 px-2 text-center">${escapeHtml(f.name.split('.').pop())}</span>`
+              }
+            </div>
+            <div class="p-2.5 space-y-2">
+              <div class="text-[11px] font-semibold truncate" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</div>
+              <div class="text-[10px] text-neutral-400 font-mono">${escapeHtml(sizeKb)}</div>
+              <div class="flex gap-1.5">
+                <button data-copy-file="${escapeHtml(fullPath)}" data-bucket="${escapeHtml(bucket)}" class="flex-1 py-1 rounded-full bg-white border border-neutral-300 text-[10px] font-bold uppercase hover:border-black">${isPublic ? 'Copy URL' : 'Sign URL'}</button>
+                <button data-del-file="${escapeHtml(fullPath)}" data-bucket="${escapeHtml(bucket)}" class="px-2.5 py-1 rounded-full border border-red-200 text-red-600 text-[10px] font-bold uppercase hover:bg-red-50">Del</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-copy-file]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const b = btn.dataset.bucket;
+          const p = btn.dataset.copyFile;
+          let url = '';
+          if (b === STORAGE_BUCKET_MEDIA) {
+            url = getPublicMediaUrl(p);
+          } else {
+            const { data, error } = await supabase.storage.from(b).createSignedUrl(p, 3600);
+            if (error) return toast(error.message, 'error');
+            url = data.signedUrl;
+          }
+          await navigator.clipboard.writeText(url);
+          toast(b === STORAGE_BUCKET_MEDIA ? 'Public URL copied!' : '1-hour signed URL copied!', 'success');
+        });
+      });
+
+      document.querySelectorAll('[data-del-file]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const p = btn.dataset.delFile;
+          if (!confirm(`Delete ${p}?`)) return;
+          const { error } = await supabase.storage.from(btn.dataset.bucket).remove([p]);
+          if (error) return toast(error.message, 'error');
+          toast('File deleted', 'success');
+          await loadStorageFiles();
+        });
+      });
+    }
+
+    async function migrateLocalAssets() {
+      const logEl = $('migrate-progress');
+      const btn = $('migrate-assets-btn');
+      logEl.classList.remove('hidden');
+      logEl.innerHTML = '';
+      btn.disabled = true;
+
+      const log = (text) => {
+        const line = document.createElement('div');
+        line.textContent = text;
+        logEl.appendChild(line);
+        logEl.scrollTop = logEl.scrollHeight;
+      };
+
+      try {
+        let migrated = 0;
+        // 1. Migrate project images
+        for (const p of state.projects) {
+          if (/^https?:\/\//i.test(p.image_url)) {
+            log(`SKIP (already CDN): ${p.slug}`);
+            continue;
+          }
+          const cleanLocal = p.image_url.split('?')[0];
+          const remotePath = p.storage_path || cleanLocal.replace(/^assets\//, '');
+          const res = await fetch(cleanLocal);
+          if (!res.ok) {
+            log(`ERR (${res.status}) fetching ${cleanLocal}`);
+            continue;
+          }
+          const blob = await res.blob();
+          const { error: upErr } = await supabase.storage
+            .from(STORAGE_BUCKET_MEDIA)
+            .upload(remotePath, blob, { upsert: true, contentType: blob.type || 'image/jpeg' });
+          if (upErr) {
+            log(`ERR upload ${remotePath}: ${upErr.message}`);
+            continue;
+          }
+          const cdnUrl = getPublicMediaUrl(remotePath);
+          const { error: dbErr } = await supabase
+            .from('projects')
+            .update({ image_url: cdnUrl, storage_path: remotePath })
+            .eq('id', p.id);
+          if (dbErr) {
+            log(`ERR db update ${p.slug}: ${dbErr.message}`);
+            continue;
+          }
+          migrated++;
+          log(`OK  ${cleanLocal} -> ${remotePath}`);
+        }
+
+        // 2. Migrate brand images from site_settings
+        if (state.settings) {
+          const brandFields = [
+            { field: 'hero_portrait_url', remote: 'brand/hero_portrait_final.png' },
+            { field: 'hero_portrait_fallback_url', remote: 'brand/hero_portrait.png' },
+            { field: 'about_bg_url', remote: 'brand/about_starry_castle_hq.jpg' },
+            { field: 'about_media_url', remote: 'brand/about_floating_light_uhd.png' }
+          ];
+          const updates = {};
+          for (const bf of brandFields) {
+            const val = state.settings[bf.field];
+            if (!val || /^https?:\/\//i.test(val)) continue;
+            const cleanLocal = val.split('?')[0];
+            const res = await fetch(cleanLocal);
+            if (!res.ok) {
+              log(`ERR (${res.status}) fetching ${cleanLocal}`);
+              continue;
+            }
+            const blob = await res.blob();
+            const { error: upErr } = await supabase.storage
+              .from(STORAGE_BUCKET_MEDIA)
+              .upload(bf.remote, blob, { upsert: true, contentType: blob.type || 'image/png' });
+            if (upErr) {
+              log(`ERR upload ${bf.remote}: ${upErr.message}`);
+              continue;
+            }
+            updates[bf.field] = getPublicMediaUrl(bf.remote);
+            migrated++;
+            log(`OK  ${cleanLocal} -> ${bf.remote}`);
+          }
+          if (Object.keys(updates).length) {
+            const { error } = await supabase.from('site_settings').update(updates).eq('id', 1);
+            if (error) log(`ERR site_settings update: ${error.message}`);
+          }
+        }
+
+        log(`DONE! Migrated ${migrated} file(s) to Supabase Storage.`);
+        toast(`Migrated ${migrated} assets to Supabase Storage!`, 'success');
+        await loadAllData();
+        await loadStorageFiles();
+      } catch (err) {
+        log(`FATAL: ${err.message}`);
+        toast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderExperience() {
+      $('experience-list').innerHTML = state.experience.map((e) => `
+        <div class="bg-white border border-neutral-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-bold text-neutral-400">CHAPTER ${escapeHtml(e.chapter_number)}</span>
+              <span class="text-sm font-black uppercase">${escapeHtml(e.organization)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-neutral-100 text-[10px] font-bold uppercase">${escapeHtml(e.duration_label)}</span>
+              ${e.is_current ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase">Current</span>` : ''}
+            </div>
+            <p class="text-xs text-neutral-500 max-w-2xl line-clamp-2">${escapeHtml(e.narrative)}</p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button data-edit-exp="${escapeHtml(e.id)}" class="px-4 py-1.5 rounded-full border border-neutral-300 hover:border-black text-[11px] font-bold uppercase">Edit</button>
+            <button data-del-exp="${escapeHtml(e.id)}" class="px-4 py-1.5 rounded-full border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-bold uppercase">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-edit-exp]').forEach((btn) => {
+        btn.addEventListener('click', () => openExperienceEditor(state.experience.find((e) => e.id === btn.dataset.editExp)));
+      });
+      document.querySelectorAll('[data-del-exp]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Delete this experience chapter?')) return;
+          const { error } = await supabase.from('experience_chapters').delete().eq('id', btn.dataset.delExp);
+          if (error) return toast(error.message, 'error');
+          toast('Experience chapter deleted', 'success');
+          await loadAllData();
+        });
+      });
+    }
+
+    function openExperienceEditor(item = null) {
+      const isNew = !item;
+      openEditor(isNew ? 'Add Experience' : 'Edit Experience', `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label class="block text-[11px] font-bold uppercase mb-1">Chapter #</label><input name="chapter_number" required value="${escapeHtml(item?.chapter_number || '04')}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase mb-1">Sort Order</label><input name="sort_order" type="number" value="${escapeHtml(item?.sort_order ?? state.experience.length + 1)}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase mb-1">Organization</label><input name="organization" required value="${escapeHtml(item?.organization || '')}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase mb-1">Short BG Word</label><input name="organization_short" required value="${escapeHtml(item?.organization_short || '')}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase mb-1">Duration Label</label><input name="duration_label" required value="${escapeHtml(item?.duration_label || '')}" placeholder="e.g. 2 YEARS" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase mb-1">Discipline Tagline</label><input name="tagline" required value="${escapeHtml(item?.tagline || '')}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase mb-1">Narrative</label><textarea name="narrative" required rows="3" class="w-full rounded-xl border-neutral-300 text-sm">${escapeHtml(item?.narrative || '')}</textarea></div>
+          <div><label class="block text-[11px] font-bold uppercase mb-1">Col 1 Value</label><input name="meta_col1_value" required value="${escapeHtml(item?.meta_col1_value || '')}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase mb-1">Col 2 Value</label><input name="meta_col2_value" required value="${escapeHtml(item?.meta_col2_value || '')}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase mb-1">Col 3 Value</label><input name="meta_col3_value" required value="${escapeHtml(item?.meta_col3_value || '')}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div class="sm:col-span-2 flex gap-6">
+            <label class="inline-flex items-center gap-2 text-xs font-bold uppercase"><input type="checkbox" name="is_current" ${item?.is_current ? 'checked' : ''} class="rounded border-neutral-300 text-black" /> Current Role</label>
+            <label class="inline-flex items-center gap-2 text-xs font-bold uppercase"><input type="checkbox" name="is_published" ${item?.is_published !== false ? 'checked' : ''} class="rounded border-neutral-300 text-black" /> Published</label>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-4 border-t border-neutral-100">
+          <button type="button" id="editor-cancel-btn" class="px-5 py-2.5 rounded-full border border-neutral-300 text-xs font-bold uppercase">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-black text-white text-xs font-bold uppercase">Save</button>
+        </div>
+      `, async (fd, form) => {
+        const payload = {
+          chapter_number: String(fd.get('chapter_number')).trim(),
+          sort_order: Number(fd.get('sort_order') || 0),
+          organization: String(fd.get('organization')).trim(),
+          organization_short: String(fd.get('organization_short')).trim(),
+          duration_label: String(fd.get('duration_label')).trim(),
+          tagline: String(fd.get('tagline')).trim(),
+          narrative: String(fd.get('narrative')).trim(),
+          meta_col1_value: String(fd.get('meta_col1_value')).trim(),
+          meta_col2_value: String(fd.get('meta_col2_value')).trim(),
+          meta_col3_value: String(fd.get('meta_col3_value')).trim(),
+          is_current: form.querySelector('[name="is_current"]').checked,
+          is_published: form.querySelector('[name="is_published"]').checked
+        };
+        const { error } = isNew
+          ? await supabase.from('experience_chapters').insert(payload)
+          : await supabase.from('experience_chapters').update(payload).eq('id', item.id);
+        if (error) throw error;
+        closeEditor();
+        toast('Saved!', 'success');
+        await loadAllData();
+      });
+      $('editor-cancel-btn')?.addEventListener('click', closeEditor);
+    }
+
+    function renderServices() {
+      $('services-list').innerHTML = state.services.map((s) => `
+        <div class="bg-white border border-neutral-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-bold text-neutral-400">${escapeHtml(s.service_number)}</span>
+              <span class="text-sm font-black uppercase">${escapeHtml(s.title)}</span>
+              ${!s.is_published ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold uppercase">Draft</span>` : ''}
+            </div>
+            <p class="text-xs text-neutral-500 max-w-2xl">${escapeHtml(s.description)}</p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button data-edit-svc="${escapeHtml(s.id)}" class="px-4 py-1.5 rounded-full border border-neutral-300 hover:border-black text-[11px] font-bold uppercase">Edit</button>
+            <button data-del-svc="${escapeHtml(s.id)}" class="px-4 py-1.5 rounded-full border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-bold uppercase">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-edit-svc]').forEach((btn) => {
+        btn.addEventListener('click', () => openServiceEditor(state.services.find((s) => s.id === btn.dataset.editSvc)));
+      });
+      document.querySelectorAll('[data-del-svc]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!confirm('Delete this service?')) return;
+          const { error } = await supabase.from('services').delete().eq('id', btn.dataset.delSvc);
+          if (error) return toast(error.message, 'error');
+          toast('Service deleted', 'success');
+          await loadAllData();
+        });
+      });
+    }
+
+    function openServiceEditor(item = null) {
+      const isNew = !item;
+      openEditor(isNew ? 'Add Service' : 'Edit Service', `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div><label class="block text-[11px] font-bold uppercase mb-1">Number</label><input name="service_number" required value="${escapeHtml(item?.service_number || '05')}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div><label class="block text-[11px] font-bold uppercase mb-1">Sort Order</label><input name="sort_order" type="number" value="${escapeHtml(item?.sort_order ?? state.services.length + 1)}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase mb-1">Title</label><input name="title" required value="${escapeHtml(item?.title || '')}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase mb-1">Description</label><textarea name="description" required rows="3" class="w-full rounded-xl border-neutral-300 text-sm">${escapeHtml(item?.description || '')}</textarea></div>
+          <div class="sm:col-span-2"><label class="block text-[11px] font-bold uppercase mb-1">Deliverables (comma separated)</label><input name="deliverables" value="${escapeHtml((item?.deliverables || []).join(', '))}" class="w-full rounded-xl border-neutral-300 text-sm" /></div>
+          <div class="sm:col-span-2"><label class="inline-flex items-center gap-2 text-xs font-bold uppercase"><input type="checkbox" name="is_published" ${item?.is_published !== false ? 'checked' : ''} class="rounded border-neutral-300 text-black" /> Published</label></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-4 border-t border-neutral-100">
+          <button type="button" id="editor-cancel-btn" class="px-5 py-2.5 rounded-full border border-neutral-300 text-xs font-bold uppercase">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-black text-white text-xs font-bold uppercase">Save</button>
+        </div>
+      `, async (fd, form) => {
+        const payload = {
+          service_number: String(fd.get('service_number')).trim(),
+          sort_order: Number(fd.get('sort_order') || 0),
+          title: String(fd.get('title')).trim(),
+          description: String(fd.get('description')).trim(),
+          deliverables: String(fd.get('deliverables') || '').split(',').map((s) => s.trim()).filter(Boolean),
+          is_published: form.querySelector('[name="is_published"]').checked
+        };
+        const { error } = isNew
+          ? await supabase.from('services').insert(payload)
+          : await supabase.from('services').update(payload).eq('id', item.id);
+        if (error) throw error;
+        closeEditor();
+        toast('Service saved!', 'success');
+        await loadAllData();
+      });
+      $('editor-cancel-btn')?.addEventListener('click', closeEditor);
+    }
+
+    function renderSettingsForm() {
+      const s = state.settings;
+      if (!s) return;
+      const fields = [
+        ['brand_prefix', 'Brand Prefix (Red)'],
+        ['brand_suffix', 'Brand Suffix (Black)'],
+        ['contact_phone', 'Contact Phone'],
+        ['contact_email', 'Contact Email'],
+        ['linkedin_url', 'LinkedIn URL'],
+        ['behance_url', 'Behance URL'],
+        ['hero_title_top', 'Hero Title Top'],
+        ['hero_title_bottom', 'Hero Title Bottom'],
+        ['hero_portrait_url', 'Hero Portrait URL'],
+        ['about_bg_url', 'About Background URL'],
+        ['about_media_url', 'About Media URL'],
+        ['about_location', 'About Location'],
+        ['about_disciplines', 'About Disciplines'],
+        ['footer_copyright', 'Footer Copyright'],
+        ['footer_credit', 'Footer Credit']
+      ];
+      const textareas = [
+        ['hero_eyebrow', 'Hero Eyebrow'],
+        ['hero_pitch', 'Hero Pitch'],
+        ['about_headline', 'About Headline'],
+        ['about_summary', 'About Summary']
+      ];
+      $('settings-fields').innerHTML =
+        fields.map(([k, label]) => `
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">${escapeHtml(label)}</label>
+            <input name="${escapeHtml(k)}" value="${escapeHtml(s[k] || '')}" class="w-full rounded-xl border-neutral-300 text-sm" />
+          </div>
+        `).join('') +
+        textareas.map(([k, label]) => `
+          <div class="md:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider mb-1">${escapeHtml(label)}</label>
+            <textarea name="${escapeHtml(k)}" rows="2" class="w-full rounded-xl border-neutral-300 text-sm">${escapeHtml(s[k] || '')}</textarea>
+          </div>
+        `).join('');
+    }
+
+    // Event wiring
+    $('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('auth-error').classList.add('hidden');
+      $('login-btn').disabled = true;
+      $('login-btn').textContent = 'Signing in...';
+      const { error } = await supabase.auth.signInWithPassword({
+        email: $('login-email').value.trim(),
+        password: $('login-password').value
+      });
+      $('login-btn').disabled = false;
+      $('login-btn').textContent = 'Sign In';
+      if (error) {
+        $('auth-error').textContent = error.message;
+        $('auth-error').classList.remove('hidden');
+      }
+    });
+
+    $('signout-btn').addEventListener('click', () => supabase.auth.signOut());
+    $('not-admin-signout').addEventListener('click', () => supabase.auth.signOut());
+    $('editor-close').addEventListener('click', closeEditor);
+    $('editor-modal').addEventListener('click', (e) => { if (e.target === $('editor-modal')) closeEditor(); });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        btn.classList.add('active');
+        $(`panel-${btn.dataset.tab}`).classList.remove('hidden');
+        if (btn.dataset.tab === 'storage') loadStorageFiles();
+      });
+    });
+
+    $('project-chapter-filter').addEventListener('change', renderProjects);
+    $('inquiry-status-filter').addEventListener('change', renderInquiries);
+    $('refresh-projects-btn').addEventListener('click', loadAllData);
+    $('refresh-inquiries-btn').addEventListener('click', loadAllData);
+    $('refresh-storage-btn').addEventListener('click', loadStorageFiles);
+    $('storage-bucket-select').addEventListener('change', loadStorageFiles);
+    $('storage-folder-select').addEventListener('change', loadStorageFiles);
+    $('new-project-btn').addEventListener('click', () => openProjectEditor(null));
+    $('new-exp-btn').addEventListener('click', () => openExperienceEditor(null));
+    $('new-service-btn').addEventListener('click', () => openServiceEditor(null));
+    $('migrate-assets-btn').addEventListener('click', migrateLocalAssets);
+
+    $('storage-upload-input').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const bucket = $('storage-bucket-select').value;
+      const folder = $('storage-folder-select').value;
+      let ok = 0;
+      for (const file of files) {
+        const target = folder ? `${folder}/${file.name}` : file.name;
+        const { error } = await supabase.storage.from(bucket).upload(target, file, { upsert: true, contentType: file.type });
+        if (error) toast(`${file.name}: ${error.message}`, 'error');
+        else ok++;
+      }
+      e.target.value = '';
+      if (ok) toast(`Uploaded ${ok} file(s)`, 'success');
+      await loadStorageFiles();
+    });
+
+    $('settings-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = Object.fromEntries(fd.entries());
+      const { error } = await supabase.from('site_settings').update(payload).eq('id', 1);
+      if (error) return toast(error.message, 'error');
+      toast('Site settings saved!', 'success');
+      await loadAllData();
+    });
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+      handleSession(session);
+    });
+    supabase.auth.getSession().then(({ data }) => handleSession(data.session));
+  </script>
+</body>
+</html>
