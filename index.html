@@ -188,7 +188,7 @@
     /* Metallic gradient for lower text ("PORTFOLIO") only */
     .metallic-title {
       display: inline-block;
-      background: linear-gradient(180deg, #1A1A1A 0%, #4A4A4A 35%, #8E8E8E 60%, #BDBDBD 85%, #E5E5E5 100%);
+      background: linear-gradient(180deg, #B91C1C 0%, #DC2626 35%, #EF4444 60%, #F87171 85%, #FECACA 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -380,6 +380,61 @@
       }
     }
 
+    /* Design Lightbox (self-contained so backdrop/zoom always render reliably) */
+    #design-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(16px, 2.5vw, 32px);
+      background: rgba(7, 7, 9, 0.94);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 260ms ease, visibility 260ms ease;
+    }
+    #design-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #lb-frame {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8);
+      transform: scale(0.95);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #design-lightbox.is-open #lb-frame {
+      transform: scale(1);
+    }
+    #lb-img {
+      display: block;
+      max-width: 90vw;
+      max-height: 74vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: zoom-in;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    #lb-img.is-zoomed {
+      max-width: none;
+      max-height: none;
+      width: min(1600px, 165vw);
+      cursor: zoom-out;
+    }
+
     /* Toast animation */
     .toast-enter {
       transform: translateY(100%);
@@ -410,30 +465,20 @@
       <a id="nav-about" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#about">ABOUT ME</a>
       <a id="nav-experience" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#experience">EXPERIENCE</a>
       <a id="nav-projects" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#projects">PROJECTS</a>
-      <a id="nav-landing-pages" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#landing-pages">LANDING PAGES</a>
       <a id="nav-services" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#services">SERVICES</a>
+      <a id="nav-contact" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#contact">CONTACT</a>
     </nav>
 
     <!-- Right Social & Menu Links -->
     <div class="flex items-center gap-1.5 md:gap-2 p-1.5 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm">
-      <!-- Instagram -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://www.instagram.com/" target="_blank" rel="noopener" title="Instagram">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="18" rx="5" ry="5" width="18" x="3" y="3"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-      </a>
-
-      <!-- Twitter / X -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://x.com/" target="_blank" rel="noopener" title="Twitter">
-        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </a>
-
       <!-- LinkedIn -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://www.linkedin.com/" target="_blank" rel="noopener" title="LinkedIn">
+      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://www.linkedin.com/in/rakshithpn/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
         <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
       </a>
 
-      <!-- GitHub -->
-      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://github.com/" target="_blank" rel="noopener" title="GitHub">
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      <!-- Behance -->
+      <a class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 hover:text-black" href="https://www.behance.net/rakshithpn" target="_blank" rel="noopener" title="Behance" aria-label="Behance">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8.84 10.835h-1.965v-1.859h2.012c.46 0 .887.082 1.076.271.224.224.307.523.307.83 0 .353-.107.613-.354.781-.248.167-.613-.023-1.076-.023zm.178 1.698h-2.143v2.212h2.106c.507 0 .919-.094 1.155-.283.236-.189.365-.495.365-.907 0-.707-.495-1.022-1.483-1.022zM20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zm-5.417 5.654h3.586v1.119h-3.586V7.654zm-2.55 6.953c-.196.462-.478.841-.843 1.137-.365.296-.808.51-1.326.643-.519.132-1.087.199-1.706.199H5V7.163h3.884c.859 0 1.552.177 2.078.532.526.354.789.946.789 1.775 0 .48-.122.885-.365 1.213-.244.329-.599.585-1.064.769.63.177 1.11.487 1.441.931.331.444.497.997.497 1.658 0 .201-.03.384-.077.566h-.001l.351-.001zm6.817-1.494h-4.786c.032.633.218 1.097.556 1.391.338.295.774.442 1.309.442.456 0 .828-.102 1.116-.306.288-.204.462-.43.524-.678h1.594c-.26.788-.687 1.374-1.281 1.758-.594.384-1.298.576-2.111.576-.552 0-1.05-.091-1.495-.273a3.22 3.22 0 01-1.137-.771 3.45 3.45 0 01-.723-1.189 4.35 4.35 0 01-.252-1.519c0-.553.084-1.062.253-1.529a3.52 3.52 0 01.737-1.201c.322-.338.711-.601 1.168-.79a3.78 3.78 0 011.51-.284c.585 0 1.1.113 1.545.34a3.17 3.17 0 011.106.912c.295.382.51.816.645 1.303.135.487.185.996.15 1.527l-2.02-.009zm-2.423-2.507c-.424 0-.772.126-1.044.379-.272.253-.436.609-.491 1.067h3.076c-.032-.478-.193-.84-.482-1.084-.29-.244-.643-.362-1.059-.362z"/></svg>
       </a>
 
       <!-- Mobile Hamburger Button -->
@@ -458,9 +503,8 @@
           <a onclick="toggleMobileMenu()" href="#about" class="py-2 border-b border-neutral-100 hover:text-neutral-500">ABOUT ME</a>
           <a onclick="toggleMobileMenu()" href="#experience" class="py-2 border-b border-neutral-100 hover:text-neutral-500">EXPERIENCE</a>
           <a onclick="toggleMobileMenu()" href="#projects" class="py-2 border-b border-neutral-100 hover:text-neutral-500">PROJECTS</a>
-          <a onclick="toggleMobileMenu()" href="#landing-pages" class="py-2 border-b border-neutral-100 hover:text-neutral-500">LANDING PAGES</a>
           <a onclick="toggleMobileMenu()" href="#services" class="py-2 border-b border-neutral-100 hover:text-neutral-500">SERVICES</a>
-          <a onclick="toggleMobileMenu(); openContactModal();" href="javascript:void(0)" class="py-2 text-black hover:underline">CONTACT</a>
+          <a onclick="toggleMobileMenu()" href="#contact" class="py-2 text-black hover:underline">CONTACT</a>
         </nav>
       </div>
       <div class="pt-6 border-t border-neutral-200">
@@ -477,7 +521,7 @@
     <div class="text-center w-full mb-2 sm:mb-4 md:mb-6 relative z-0 select-none">
       <h1 id="hero-title" class="text-[9.5vw] md:text-[7.2rem] lg:text-[8.8rem] xl:text-[9.5rem] font-extrabold uppercase leading-[0.85] tracking-tight">
         <span class="block">
-          <span class="text-[#121212]">EXPLORE MY</span>
+          <span class="text-[#DC2626]">EXPLORE MY</span>
         </span>
         <span class="block">
           <span class="metallic-title">PORTFOLIO</span>
@@ -527,9 +571,6 @@
           <a href="#services" onclick="selectService(2)" class="hover:text-black hover:translate-x-1 md:hover:-translate-x-1 transition-all inline-flex items-center gap-1.5">
             <span>VIDEO EDITING</span>
           </a>
-          <a href="#services" onclick="selectService(3)" class="hover:text-black hover:translate-x-1 md:hover:-translate-x-1 transition-all inline-flex items-center gap-1.5 font-bold text-black">
-            <span>MOTION GRAPHICS</span>
-          </a>
         </div>
       </div>
 
@@ -565,7 +606,7 @@
               <!-- Crisp Base Image (GPU accelerated) -->
               <img
                 id="sem-media-img"
-                src="assets/about_floating_light_hq.png?v=14"
+                src="assets/about_floating_light_uhd.png?v=15"
                 alt="Rakshith - Ascendance &amp; Digital Craft"
                 class="w-full h-full object-cover rounded-xl transition-none"
                 style="transform: scale(1.02) translateZ(0); transform-origin: center; backface-visibility: hidden;"
@@ -573,7 +614,7 @@
               <!-- Pre-blurred Layer for 120 FPS GPU-accelerated Unblur (fades out opacity smoothly on scroll) -->
               <img
                 id="sem-media-blur"
-                src="assets/about_floating_light_hq.png?v=14"
+                src="assets/about_floating_light_uhd.png?v=15"
                 alt=""
                 aria-hidden="true"
                 class="absolute inset-0 w-full h-full object-cover rounded-xl transition-none pointer-events-none"
@@ -607,7 +648,7 @@
                     <div class="flex items-center gap-2.5">
                       <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-300">DISCIPLINE &amp; CRAFT</span>
                       <div class="h-px bg-white/15 w-6"></div>
-                      <span class="text-[10px] font-mono tracking-widest uppercase text-neutral-400">GRAPHIC DESIGN &bull; VIDEO EDITING &bull; MOTION GRAPHICS &bull; VISUAL STORYTELLING</span>
+                      <span class="text-[10px] font-mono tracking-widest uppercase text-neutral-400">GRAPHIC DESIGN &bull; VIDEO EDITING &bull; VISUAL STORYTELLING</span>
                     </div>
                     <p class="text-xs sm:text-[12px] font-medium leading-relaxed tracking-wider uppercase text-neutral-300">
                       I'M A CREATIVE PROFESSIONAL WITH OVER 5 YEARS OF EXPERIENCE IN GRAPHIC DESIGN, VIDEO EDITING AND CONTENT DEVELOPMENT. I TURN IDEAS INTO MEANINGFUL VISUAL STORIES THROUGH CREATIVE THINKING, DESIGN PRECISION AND A PASSION FOR CRAFTING IMPACTFUL EXPERIENCES.
@@ -616,9 +657,9 @@
 
                   <!-- Monochrome Action Buttons -->
                   <div class="flex items-center gap-3 shrink-0 pt-1 md:pt-0">
-                    <a href="javascript:void(0)" onclick="openContactModal()" class="pointer-events-auto px-5 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition-all duration-200 inline-flex items-center gap-2">
+                    <a href="javascript:void(0)" onclick="openContactModal()" class="pointer-events-auto px-5 py-2.5 rounded-full bg-[#DC2626] text-white hover:bg-[#B91C1C] text-xs font-bold tracking-wider uppercase transition-all duration-200 inline-flex items-center gap-2">
                       <span>GET IN TOUCH</span>
-                      <svg class="w-3.5 h-3.5 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
                       </svg>
                     </a>
@@ -780,6 +821,9 @@
                 <span class="text-xs font-bold tracking-widest uppercase text-white">
                   GES INDIA
                 </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/25 bg-white/[0.06] text-[10px] font-semibold tracking-widest uppercase text-white/90">
+                  3 YEARS
+                </span>
               </div>
 
               <!-- Oversized Organization Heading -->
@@ -789,15 +833,15 @@
 
               <!-- Discipline Tagline -->
               <p class="exp-reveal exp-reveal-d3 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-neutral-400 mb-6">
-                GRAPHIC DESIGN / VIDEO EDITING / CONTENT DEVELOPMENT
+                GRAPHIC DESIGN / VIDEO EDITING / CONTENT PRODUCTION
               </p>
 
-              <!-- Editorial Narrative (General & Editable) -->
+              <!-- Editorial Narrative -->
               <p class="exp-reveal exp-reveal-d4 text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8 sm:mb-10">
-                An earlier chapter grounded in thoughtful design, impactful video and cohesive content development — building clarity, energy and visual polish across every story.
+                A creative journey built around visual storytelling, event communication and impactful design. Contributed to <strong class="font-bold text-white">25+ events and 10+ exhibitions</strong>, delivering graphic design and video editing solutions that brought brands, experiences and ideas to life. Developed a strong foundation in creative execution, visual consistency and professional content production.
               </p>
 
-              <!-- Minimal Supporting Specifications (Hairline Grid — No Invented Dates/Metrics) -->
+              <!-- Minimal Supporting Specifications -->
               <div class="exp-reveal exp-reveal-d5 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl">
                 <div>
                   <div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-1.5">ORGANIZATION</div>
@@ -805,11 +849,11 @@
                 </div>
                 <div>
                   <div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-1.5">DISCIPLINE</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Graphic Design, Video Editing &amp; Content Development</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Graphic Design &amp; Video Editing</div>
                 </div>
                 <div>
                   <div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-1.5">FOCUS</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Creative Direction, Motion &amp; Execution</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Event Communication &amp; Visual Execution</div>
                 </div>
               </div>
             </div>
@@ -848,6 +892,9 @@
                 <span class="text-xs font-bold tracking-widest uppercase text-white">
                   VARAHE ANALYTICS
                 </span>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/25 bg-white/[0.06] text-[10px] font-semibold tracking-widest uppercase text-white/90">
+                  1 YEAR
+                </span>
               </div>
 
               <!-- Oversized Organization Heading -->
@@ -857,15 +904,15 @@
 
               <!-- Discipline Tagline -->
               <p class="exp-reveal exp-reveal-d3 text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-neutral-400 mb-6">
-                GRAPHIC DESIGN / VIDEO EDITING / CONTENT DEVELOPMENT
+                GRAPHIC DESIGN / CAMPAIGN DESIGN / VISUAL COMMUNICATION
               </p>
 
-              <!-- Editorial Narrative (General & Editable) -->
+              <!-- Editorial Narrative -->
               <p class="exp-reveal exp-reveal-d4 text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8 sm:mb-10">
-                Shaping clear, compelling visual narratives across fast-moving creative briefs — growing perspective through strategic communication, considered pacing and audience-focused content development.
+                A chapter shaped by strategic communication and high-impact campaign creativity. Worked across <strong class="font-bold text-white">3 major election campaigns</strong>, developing graphic design assets and visual communication materials that supported large-scale campaign initiatives. Strengthened expertise in campaign design, creative strategy and audience-focused storytelling.
               </p>
 
-              <!-- Minimal Supporting Specifications (Hairline Grid — No Invented Dates/Metrics) -->
+              <!-- Minimal Supporting Specifications -->
               <div class="exp-reveal exp-reveal-d5 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl">
                 <div>
                   <div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-1.5">ORGANIZATION</div>
@@ -873,11 +920,11 @@
                 </div>
                 <div>
                   <div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-1.5">DISCIPLINE</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Graphic Design, Video Editing &amp; Content Development</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Graphic Design &amp; Visual Communication</div>
                 </div>
                 <div>
                   <div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-1.5">FOCUS</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Visual Strategy, Pacing &amp; Narrative Clarity</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Campaign Design &amp; Creative Strategy</div>
                 </div>
               </div>
             </div>
@@ -918,7 +965,7 @@
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-white/25 bg-white/[0.06] text-[10px] font-semibold tracking-widest uppercase text-white">
                   <span class="w-1.5 h-1.5 rounded-full bg-white" aria-hidden="true"></span>
-                  <span>PRESENT</span>
+                  <span>1.5 YEARS &bull; PRESENT</span>
                 </span>
               </div>
 
@@ -932,12 +979,12 @@
                 GRAPHIC DESIGN / VIDEO EDITING / CONTENT DEVELOPMENT
               </p>
 
-              <!-- Editorial Narrative (Preserved & Editable) -->
+              <!-- Editorial Narrative -->
               <p class="exp-reveal exp-reveal-d4 text-sm sm:text-base md:text-lg text-neutral-300 leading-relaxed max-w-2xl mb-8 sm:mb-10">
-                A chapter focused on creative design, visual communication and evolving storytelling within a professional environment — strengthening craft across design consistency, motion and purposeful digital content.
+                Currently driving creative communication through graphic design, video editing and content development for <strong class="font-bold text-white">6+ brands</strong>. Working across digital campaigns, social media creatives, product launches and marketing collateral, with a focus on maintaining brand consistency and delivering engaging visual experiences through thoughtful design and execution.
               </p>
 
-              <!-- Minimal Supporting Specifications (Hairline Grid — No Invented Dates/Metrics) -->
+              <!-- Minimal Supporting Specifications -->
               <div class="exp-reveal exp-reveal-d5 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/10 max-w-3xl">
                 <div>
                   <div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-1.5">STATUS</div>
@@ -949,7 +996,7 @@
                 </div>
                 <div>
                   <div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-1.5">FOCUS</div>
-                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Visual Communication &amp; Creative Craft</div>
+                  <div class="text-xs sm:text-sm text-neutral-200 font-medium leading-snug">Brand Consistency &amp; Digital Campaigns</div>
                 </div>
               </div>
             </div>
@@ -1005,43 +1052,149 @@
   </section>
   <!-- END: Work Journey Section -->
 
-  <!-- BEGIN: Featured Project Section -->
-  <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="featured-projects" id="projects">
-    <!-- Header -->
-    <div class="mb-8">
-      <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
-        FEATURED PROJECT
-      </h2>
-    </div>
+  <!-- BEGIN: Works / Portfolio Showcase Section (3 Independent Chapters) -->
+  <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-20 md:py-28 space-y-24 md:space-y-32" data-purpose="works-showcase" id="projects">
 
-    <!-- Dynamic Projects Content Area with FlexCarousel -->
-    <div id="projects-content" class="w-full">
-      <div id="flex-carousel-container" class="rounded-3xl border border-neutral-200 bg-[#EFEFEF] overflow-hidden shadow-inner" style="width: 100%; height: 560px; position: relative;">
-        <!-- FlexCarousel mounts here -->
-      </div>
-    </div>
-  </section>
-  <!-- END: Featured Project Section -->
-
-  <!-- BEGIN: Landing Pages Featured Projects (WorksWheel) Section -->
-  <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-16" data-purpose="landing-pages-featured-projects" id="landing-pages">
-    <!-- Header with Title -->
-    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <!-- Showcase Intro Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-neutral-200 pb-8">
       <div>
-        <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-neutral-900">
-          LANDING PAGES
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-neutral-300 bg-white text-[10px] font-bold tracking-[0.2em] uppercase text-neutral-600 mb-5">
+          <span>SELECTED WORKS</span>
+          <span class="text-neutral-300">&bull;</span>
+          <span>03 CHAPTERS</span>
+        </div>
+        <h2 class="text-4xl sm:text-5xl md:text-6xl lg:text-[4.2rem] font-black uppercase tracking-tight leading-[0.92] text-neutral-900">
+          CREATIVE<br>SHOWCASE
         </h2>
       </div>
-    </div>
-
-    <!-- WorksWheel 3D Container -->
-    <div class="w-full relative overflow-hidden" style="height: 640px; min-height: 520px;">
-      <div id="works-wheel-container" class="w-full h-full relative">
-        <!-- WorksWheel mounts here -->
+      <div class="flex flex-col items-start md:items-end gap-3 max-w-md md:text-right">
+        <p class="text-xs sm:text-sm uppercase tracking-wider leading-relaxed text-neutral-500 font-medium">
+          A curated three-chapter archive spanning digital campaigns, editorial publications, and expo designs.
+        </p>
+        <div class="flex flex-wrap md:justify-end gap-2 text-[10px] font-mono tracking-widest uppercase">
+          <a href="#social-media" class="px-3 py-1 rounded-full border border-neutral-300 bg-white text-neutral-700 hover:border-black hover:text-black transition">01 Social Media</a>
+          <a href="#magazine-designs" class="px-3 py-1 rounded-full border border-neutral-300 bg-white text-neutral-700 hover:border-black hover:text-black transition">02 Magazine Designs</a>
+          <a href="#expo-designs" class="px-3 py-1 rounded-full border border-neutral-300 bg-white text-neutral-700 hover:border-black hover:text-black transition">03 Expo Designs</a>
+        </div>
       </div>
     </div>
+
+    <!-- ======================================================
+         01 — SOCIAL MEDIA DESIGNS (3D Curved Carousel)
+         ====================================================== -->
+    <div id="social-media" class="scroll-mt-24 space-y-8" data-purpose="works-social-media">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-xs font-mono font-bold tracking-[0.22em] uppercase text-neutral-900">01</span>
+            <span class="h-px w-8 bg-neutral-300" aria-hidden="true"></span>
+            <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-neutral-500">CHAPTER 01 OF 03</span>
+            <span class="px-2.5 py-0.5 rounded-full border border-neutral-300 bg-neutral-100 text-[10px] font-mono tracking-wider uppercase text-neutral-600">12 Works</span>
+          </div>
+          <h3 class="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight leading-[0.98] text-neutral-900 mb-3">
+            SOCIAL MEDIA DESIGNS
+          </h3>
+          <p class="text-sm sm:text-base text-neutral-600 font-normal leading-relaxed max-w-xl">
+            Visuals that capture attention and make brands stand out.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 max-w-md lg:justify-end">
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Social Media Posts</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Instagram Creatives</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Promotional Graphics</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Digital Ads</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Campaign Designs</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Banners</span>
+        </div>
+      </div>
+
+      <!-- Independent 3D Curved Carousel Instance -->
+      <div id="social-media-carousel" class="w-full rounded-[1.75rem] overflow-hidden border border-neutral-800/80 shadow-[0_28px_70px_-28px_rgba(0,0,0,0.42)] bg-[#0e0e10]">
+        <!-- CurvedLensCarousel mounts here -->
+      </div>
+    </div>
+
+    <!-- Subtle Editorial Divider -->
+    <div class="h-px w-full bg-gradient-to-r from-transparent via-neutral-300 to-transparent" aria-hidden="true"></div>
+
+    <!-- ======================================================
+         02 — MAGAZINE DESIGNS (Orbit Carousel)
+         ====================================================== -->
+    <div id="magazine-designs" class="scroll-mt-24 space-y-8" data-purpose="works-magazine-designs">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-xs font-mono font-bold tracking-[0.22em] uppercase text-neutral-900">02</span>
+            <span class="h-px w-8 bg-neutral-300" aria-hidden="true"></span>
+            <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-neutral-500">CHAPTER 02 OF 03</span>
+            <span class="px-2.5 py-0.5 rounded-full border border-neutral-300 bg-neutral-100 text-[10px] font-mono tracking-wider uppercase text-neutral-600">05 Works</span>
+          </div>
+          <h3 class="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight leading-[0.98] text-neutral-900 mb-3">
+            MAGAZINE DESIGNS
+          </h3>
+          <p class="text-sm sm:text-base text-neutral-600 font-normal leading-relaxed max-w-xl">
+            Editorial design that brings stories and ideas to life.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 max-w-md lg:justify-end">
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Magazine Covers</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Editorial Layouts</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Magazine Spreads</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Typography</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Publication Design</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Editorial Artwork</span>
+        </div>
+      </div>
+
+      <!-- Orbit Carousel (avara-orbit-carousel.tsx port) -->
+      <div id="magazine-orbit-carousel" class="w-full">
+        <!-- OrbitCarousel mounts here -->
+      </div>
+    </div>
+
+    <!-- Subtle Editorial Divider -->
+    <div class="h-px w-full bg-gradient-to-r from-transparent via-neutral-300 to-transparent" aria-hidden="true"></div>
+
+    <!-- ======================================================
+         03 — EXPO DESIGNS (Spatial Card Carousel)
+         ====================================================== -->
+    <div id="expo-designs" class="scroll-mt-24 space-y-8" data-purpose="works-expo-designs">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span class="text-xs font-mono font-bold tracking-[0.22em] uppercase text-neutral-900">03</span>
+            <span class="h-px w-8 bg-neutral-300" aria-hidden="true"></span>
+            <span class="text-[11px] font-bold tracking-[0.22em] uppercase text-neutral-500">CHAPTER 03 OF 03</span>
+            <span class="px-2.5 py-0.5 rounded-full border border-neutral-300 bg-neutral-100 text-[10px] font-mono tracking-wider uppercase text-neutral-600">08 Works</span>
+          </div>
+          <h3 class="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight leading-[0.98] text-neutral-900 mb-3">
+            EXPO DESIGNS
+          </h3>
+          <p class="text-sm sm:text-base text-neutral-600 font-normal leading-relaxed max-w-xl">
+            Spatial brand experiences built to stand out at exhibitions and trade shows.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 max-w-md lg:justify-end">
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Exhibition Booths</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Expo Stall Designs</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Trade Show Displays</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Event Backdrops</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Exhibition Graphics</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-neutral-200 text-[10px] font-semibold tracking-wider uppercase text-neutral-600">Large-Format Promo</span>
+        </div>
+      </div>
+
+      <!-- Spatial Card Carousel (spatial-card-carousel.tsx port) -->
+      <div id="expo-spatial-carousel" class="w-full rounded-[1.75rem] overflow-hidden border border-neutral-800/80 shadow-[0_28px_70px_-28px_rgba(0,0,0,0.45)] bg-[#0B0B0C]">
+        <!-- SpatialCardCarousel mounts here -->
+      </div>
+    </div>
+
   </section>
-  <!-- END: Landing Pages Featured Projects Section -->
+  <!-- END: Works / Portfolio Showcase Section -->
 
   <!-- BEGIN: Services Section -->
   <section class="max-w-[1400px] mx-auto px-5 sm:px-8 md:px-14 py-16 md:py-24" data-purpose="services-section" id="services">
@@ -1058,8 +1211,8 @@
     <!-- Expandable Service Rows Accordion -->
     <div class="max-w-4xl lg:max-w-5xl mx-auto flex flex-col gap-3.5 sm:gap-4" role="list">
 
-      <!-- Service 01: Graphic Design (Expanded by default) -->
-      <div id="service-0" role="button" tabindex="0" aria-expanded="true" aria-controls="service-panel-0" onclick="toggleService(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleService(0);}" class="accordion-item service-row active w-full flex flex-col px-5 sm:px-8 md:px-10 py-5 sm:py-6 rounded-[28px] sm:rounded-[32px] cursor-pointer select-none">
+      <!-- Service 01: Graphic Design -->
+      <div id="service-0" role="button" tabindex="0" aria-expanded="false" aria-controls="service-panel-0" onclick="toggleService(0)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleService(0);}" class="accordion-item service-row w-full flex flex-col px-5 sm:px-8 md:px-10 py-5 sm:py-6 rounded-[28px] sm:rounded-[32px] cursor-pointer select-none">
         <div class="flex items-center justify-between gap-3 sm:gap-6">
           <span class="item-badge shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center text-[11px] sm:text-xs font-semibold tracking-wider">01</span>
           <span class="item-title flex-1 text-center text-xs sm:text-sm md:text-[15px] font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase leading-snug">GRAPHIC DESIGN</span>
@@ -1136,42 +1289,16 @@
         </div>
       </div>
 
-      <!-- Service 04: Motion Graphics & 3D Design -->
+      <!-- Service 04: Creative Content Development -->
       <div id="service-3" role="button" tabindex="0" aria-expanded="false" aria-controls="service-panel-3" onclick="toggleService(3)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleService(3);}" class="accordion-item service-row w-full flex flex-col px-5 sm:px-8 md:px-10 py-5 sm:py-6 rounded-[28px] sm:rounded-[32px] cursor-pointer select-none">
         <div class="flex items-center justify-between gap-3 sm:gap-6">
           <span class="item-badge shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center text-[11px] sm:text-xs font-semibold tracking-wider">04</span>
-          <span class="item-title flex-1 text-center text-xs sm:text-sm md:text-[15px] font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase leading-snug">MOTION GRAPHICS &amp; 3D DESIGN</span>
-          <span class="item-icon shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center" aria-hidden="true">
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          </span>
-        </div>
-        <div id="service-panel-3" class="accordion-content">
-          <div class="accordion-content-inner">
-            <div class="pt-5 sm:pt-6">
-              <p class="accordion-desc text-xs sm:text-sm leading-relaxed max-w-2xl">
-                Bringing ideas to life through dynamic motion, creative animation and immersive visual compositions.
-              </p>
-              <div class="accordion-footer flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t pt-4 mt-5">
-                <p class="accordion-deliverables text-[10px] sm:text-[11px] font-medium tracking-wider uppercase leading-relaxed">
-                  DELIVERABLES: MOTION GRAPHICS, ANIMATION, 3D VISUALS, VISUAL EFFECTS.
-                </p>
-                <a href="#contact" onclick="event.stopPropagation(); event.preventDefault(); bookSpecificService('Motion Graphics & 3D Design');" class="accordion-inquire shrink-0 self-start sm:self-end text-[11px] sm:text-xs font-bold tracking-widest uppercase border-b pb-0.5 whitespace-nowrap">INQUIRE ↗</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Service 05: Creative Content Development -->
-      <div id="service-4" role="button" tabindex="0" aria-expanded="false" aria-controls="service-panel-4" onclick="toggleService(4)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleService(4);}" class="accordion-item service-row w-full flex flex-col px-5 sm:px-8 md:px-10 py-5 sm:py-6 rounded-[28px] sm:rounded-[32px] cursor-pointer select-none">
-        <div class="flex items-center justify-between gap-3 sm:gap-6">
-          <span class="item-badge shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center text-[11px] sm:text-xs font-semibold tracking-wider">05</span>
           <span class="item-title flex-1 text-center text-xs sm:text-sm md:text-[15px] font-bold tracking-[0.14em] sm:tracking-[0.18em] uppercase leading-snug">CREATIVE CONTENT DEVELOPMENT</span>
           <span class="item-icon shrink-0 w-9 h-9 sm:w-10 sm:h-10 rounded-full border flex items-center justify-center" aria-hidden="true">
             <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </span>
         </div>
-        <div id="service-panel-4" class="accordion-content">
+        <div id="service-panel-3" class="accordion-content">
           <div class="accordion-content-inner">
             <div class="pt-5 sm:pt-6">
               <p class="accordion-desc text-xs sm:text-sm leading-relaxed max-w-2xl">
@@ -1205,17 +1332,11 @@
 
       <!-- Action Button Pills -->
       <div class="flex flex-wrap items-center justify-center gap-3.5 mt-8 mb-20">
-        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.instagram.com/" target="_blank" rel="noopener">
-          INSTAGRAM
-        </a>
-        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://x.com/" target="_blank" rel="noopener">
-          TWITTER
-        </a>
-        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.linkedin.com/" target="_blank" rel="noopener">
+        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.linkedin.com/in/rakshithpn/" target="_blank" rel="noopener">
           LINKEDIN
         </a>
-        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://github.com/" target="_blank" rel="noopener">
-          GITHUB
+        <a class="px-6 py-2.5 rounded-full border border-neutral-700 hover:border-neutral-400 text-xs font-medium tracking-wider uppercase transition text-neutral-300 hover:text-white" href="https://www.behance.net/rakshithpn" target="_blank" rel="noopener">
+          BEHANCE
         </a>
         <button onclick="openContactModal()" class="px-7 py-2.5 rounded-full bg-white text-black hover:bg-neutral-200 text-xs font-bold tracking-wider uppercase transition transform hover:scale-105">
           CONTACT ME
@@ -1231,6 +1352,59 @@
     </div>
   </footer>
   <!-- END: Contact / Let's Talk Footer -->
+
+  <!-- MODAL: Full-Size Design Artwork Lightbox -->
+  <div id="design-lightbox" role="dialog" aria-modal="true" aria-label="Design preview" class="select-none">
+    <!-- Top HUD -->
+    <div class="flex items-center justify-between gap-4 text-white z-10 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="lb-chapter" class="text-[11px] font-bold tracking-[0.22em] uppercase text-white/75 truncate">DESIGN</span>
+        <span class="h-3 w-px bg-white/25 shrink-0" aria-hidden="true"></span>
+        <span id="lb-counter" class="text-[11px] font-mono tracking-[0.18em] text-white/60 shrink-0">01 / 05</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="lb-zoom" type="button" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full border border-white/20 bg-white/10 text-white text-[10px] font-semibold tracking-[0.16em] uppercase hover:bg-white/20 transition" aria-pressed="false" aria-label="Toggle zoom">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg>
+          <span id="lb-zoom-label">Zoom</span>
+        </button>
+        <button id="lb-close" type="button" class="w-9 h-9 rounded-full border border-white/20 bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-black transition" aria-label="Close preview">✕</button>
+      </div>
+    </div>
+
+    <!-- Prev / Next Arrows (anchored to lightbox viewport, never scroll when zoomed) -->
+    <button id="lb-prev" type="button" class="hidden sm:grid place-items-center fixed left-4 md:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-white/25 bg-black/70 text-white hover:bg-white hover:text-black transition" style="backdrop-filter: blur(10px);" aria-label="Previous design">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button id="lb-next" type="button" class="hidden sm:grid place-items-center fixed right-4 md:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-white/25 bg-black/70 text-white hover:bg-white hover:text-black transition" style="backdrop-filter: blur(10px);" aria-label="Next design">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+
+    <!-- Main Artwork Stage -->
+    <div id="lb-stage" class="relative flex-1 min-h-0 flex items-center justify-center my-4 overflow-auto">
+      <div id="lb-frame">
+        <img id="lb-img" src="" alt="" draggable="false" />
+      </div>
+    </div>
+
+    <!-- Bottom Caption & Mobile Controls -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-white z-10 shrink-0 max-w-6xl w-full mx-auto">
+      <div class="min-w-0">
+        <h3 id="lb-title" class="text-lg sm:text-xl font-bold tracking-tight text-white truncate">Design Title</h3>
+        <p id="lb-subtitle" class="text-xs sm:text-sm text-white/65 mt-0.5 truncate"></p>
+      </div>
+      <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+        <span class="hidden md:inline text-[10px] font-mono tracking-[0.16em] uppercase text-white/45">Click artwork to zoom · Esc to close</span>
+        <div class="flex sm:hidden items-center gap-2">
+          <button id="lb-prev-m" type="button" class="w-9 h-9 rounded-full border border-white/20 bg-white/10 grid place-items-center text-white" aria-label="Previous design">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button id="lb-next-m" type="button" class="w-9 h-9 rounded-full border border-white/20 bg-white/10 grid place-items-center text-white" aria-label="Next design">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: Project Detail Modal -->
   <div id="project-modal" onclick="if(event.target === this) closeProjectModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none flex items-center justify-center p-4">
@@ -1272,8 +1446,6 @@
             <option value="Graphic Design">Graphic Design</option>
             <option value="Branding & Visual Identity">Branding & Visual Identity</option>
             <option value="Video Editing">Video Editing</option>
-            <option value="Motion Graphics & Animation">Motion Graphics & Animation</option>
-            <option value="3D Design">3D Design</option>
             <option value="Creative Content Development">Creative Content Development</option>
             <option value="Social Media Creatives">Social Media Creatives</option>
             <option value="Other / Full Project">Other / Full Project</option>
@@ -1409,11 +1581,7 @@
       openContactModal();
       const select = document.getElementById('contact-service');
       if (select) {
-        const aliases = {
-          'motion graphics & 3d design': 'motion graphics & animation'
-        };
-        const rawTarget = serviceName.toLowerCase();
-        const target = aliases[rawTarget] || rawTarget;
+        const target = serviceName.toLowerCase();
         for (let i = 0; i < select.options.length; i++) {
           const optText = select.options[i].text.toLowerCase();
           const optVal = select.options[i].value.toLowerCase();
@@ -1732,68 +1900,421 @@
     }
   </script>
 
-  <!-- FlexCarousel Initialization (React Bits Component Engine) -->
+  <!-- Works / Portfolio Showcase Initialization (3D Curved + Orbit + Spatial Card Carousels) -->
   <script type="module">
-    import { initFlexCarousel, DEFAULT_ITEMS } from './flex-carousel.js';
+    import { initCurvedLensCarousel } from './curved-lens-carousel.js';
+    import { initOrbitCarousel } from './orbit-carousel.js';
+    import { initSpatialCardCarousel } from './spatial-card-carousel.js';
 
-    function startCarousel() {
-      const container = document.getElementById('flex-carousel-container');
-      if (container) {
-        window.flexCarouselInstance = initFlexCarousel(container, {
-          items: DEFAULT_ITEMS,
-          preset: 'liquid',
-          intro: 'rise',
-          cardHeight: 0.5,
-          gap: 12,
-          squeeze: 0.2,
-          focusOnClick: true,
-          captions: true,
-          onSelect: (index, item) => {
-            if (window.openProjectModal) {
-              window.openProjectModal(item);
-            }
+    // Chapter 01 — Social Media Designs (4:5 creatives in CurvedLensCarousel)
+    const SOCIAL_MEDIA_SLIDES = [
+      {
+        kicker: '01 · Posiflex · Product Launch',
+        title: 'Designed to Disappear',
+        caption: 'GT-7016 POS terminal launch creative spotlighting the 4mm ultra-narrow bezel.',
+        image: 'assets/social-media/posiflex-gt-7016-bezel.jpg',
+        alt: 'Posiflex GT-7016 POS terminal social media post design'
+      },
+      {
+        kicker: '02 · Quinta · Logistics Campaign',
+        title: 'Loop Sorters',
+        caption: 'Warehouse sortation campaign built around bold industrial typography and isometric flow.',
+        image: 'assets/social-media/quinta-loop-sorter.jpg',
+        alt: 'Quinta Loop Sorters warehouse automation social media post'
+      },
+      {
+        kicker: '03 · Portwell · Industrial Computing',
+        title: 'Factory Data',
+        caption: 'Edge intelligence social creative for the PW-PPC-15.6-i5-12 industrial panel PC.',
+        image: 'assets/social-media/portwell-panel-pc.jpg',
+        alt: 'Portwell PW-PPC-15.6-i5-12 industrial panel PC social media creative'
+      },
+      {
+        kicker: '04 · QPOS · Software Campaign',
+        title: 'One Software',
+        caption: 'Unified F&B software creative tailored across QSR, cafe, bakery, and food court formats.',
+        image: 'assets/social-media/qpos-restaurant-software.jpg',
+        alt: 'QPOS restaurant management software social media post design'
+      },
+      {
+        kicker: '05 · Posiflex · Editorial Comic',
+        title: 'Less Chaos',
+        caption: 'Before-and-after kitchen storytelling post for the KDS-4321 Kitchen Display System.',
+        image: 'assets/social-media/posiflex-kds-4321.jpg',
+        alt: 'Posiflex KDS-4321 Kitchen Display System before-and-after social media post'
+      },
+      {
+        kicker: '06 · Portwell · IoT Gateway',
+        title: 'Data Meets Action',
+        caption: 'Clean light-mode product visual for the LYNX-612G industrial IoT gateway.',
+        image: 'assets/social-media/portwell-lynx-612g.jpg',
+        alt: 'Portwell LYNX-612G industrial IoT gateway social media post'
+      },
+      {
+        kicker: '07 · Quinta · Warehouse Automation',
+        title: 'Z-Type Sorter',
+        caption: 'High-contrast 3D isometric breakdown featuring dynamic profiling and dual infeeds.',
+        image: 'assets/social-media/quinta-z-type-sorter.jpg',
+        alt: 'Quinta Z-Type Sorter with Dynamic Profiler social media post'
+      },
+      {
+        kicker: '08 · QPOS · App Launch',
+        title: 'Business on iPhone',
+        caption: 'App Store announcement graphic for the QPOS Merchant iOS mobile dashboard.',
+        image: 'assets/social-media/qpos-merchant-app.jpg',
+        alt: 'QPOS Merchant iPhone app launch social media post'
+      },
+      {
+        kicker: '09 · Posiflex · Brand Campaign',
+        title: 'Employee of the Year',
+        caption: 'Award-style promotional creative introducing the EK Series self-service kiosk.',
+        image: 'assets/social-media/posiflex-ek-kiosk.jpg',
+        alt: 'Posiflex EK Series self-service kiosk campaign post'
+      },
+      {
+        kicker: '10 · Quinta · Automation Series',
+        title: 'Mailroom Flow',
+        caption: 'Problem-solution infographic creative for Quinta’s automated Letter Sorter Machine.',
+        image: 'assets/social-media/quinta-letter-sorter.jpg',
+        alt: 'Quinta Letter Sorter Machine mailroom automation social media post'
+      },
+      {
+        kicker: '11 · Portwell · Hardware Showcase',
+        title: 'Factory’s Next Brain',
+        caption: 'Spec-driven launch visual for the WADE-8214-Q870 smart manufacturing motherboard.',
+        image: 'assets/social-media/portwell-wade-8214.jpg',
+        alt: 'Portwell WADE-8214-Q870 motherboard social media post'
+      },
+      {
+        kicker: '12 · Quinta · Insight Post',
+        title: 'Precision Matters',
+        caption: 'Stat-led carousel creative highlighting Quinta’s integrated DWS dimensioning system.',
+        image: 'assets/social-media/quinta-dws-precision.jpg',
+        alt: 'Quinta DWS System precision matters social media post'
+      }
+    ];
+
+    // Chapter 02 — Magazine Designs (mixed portrait covers & landscape spreads in OrbitCarousel)
+    const MAGAZINE_ITEMS = [
+      {
+        image: 'assets/magazine/posiflex-gt-7016-cover.jpg',
+        title: 'GT-7016 Print Cover',
+        subtitle: 'Posiflex · Full-page magazine advertisement',
+        aspect: 1147 / 1600,
+        alt: 'Posiflex GT-7016 full-page magazine cover design'
+      },
+      {
+        image: 'assets/magazine/hoteltalk-fnb-spread.jpg',
+        title: 'HotelTalk Editorial Spread',
+        subtitle: 'Posiflex · March–April 2026 double-page feature & ad',
+        aspect: 1600 / 1165,
+        alt: 'HotelTalk March–April 2026 double-page magazine spread for Posiflex'
+      },
+      {
+        image: 'assets/magazine/posiflex-gt-bt-cover.jpg',
+        title: 'GT & BT Series Cover',
+        subtitle: 'Posiflex × Spark · Full-page print publication ad',
+        aspect: 1163 / 1600,
+        alt: 'Posiflex GT and BT Series full-page magazine advertisement'
+      },
+      {
+        image: 'assets/magazine/fhrai-kiosks-spread.jpg',
+        title: 'FHRAI Magazine Spread',
+        subtitle: 'Posiflex · Self-service kiosk lineup double-page spread',
+        aspect: 1600 / 1165,
+        alt: 'FHRAI Magazine double-page spread featuring Posiflex self-service kiosks'
+      },
+      {
+        image: 'assets/magazine/hoteltalk-kds-spread.jpg',
+        title: 'Precision in the Kitchen',
+        subtitle: 'HotelTalk May–June 2026 · Posiflex KDS editorial spread',
+        aspect: 1600 / 1165,
+        alt: 'HotelTalk May–June 2026 double-page spread for Posiflex KDS'
+      }
+    ];
+
+    // Chapter 03 — Expo Designs (3D booth renders, elevations & print panels in SpatialCardCarousel)
+    const EXPO_ITEMS = [
+      {
+        id: 'posiflex-island-booth',
+        image: 'assets/expo-exhibition/posiflex-island-booth.jpg',
+        title: 'Posiflex Island Booth',
+        subtitle: '3D corner exhibition stall & smart solutions concept',
+        aspect: 1600 / 900,
+        fit: 'cover',
+        imageAlt: '3D render of Posiflex island exhibition booth'
+      },
+      {
+        id: 'posiflex-rugtek-stall',
+        image: 'assets/expo-exhibition/posiflex-rugtek-stall.jpg',
+        title: 'Posiflex & Rugtek Stall',
+        subtitle: 'Full-span trade show display wall & product showcase',
+        aspect: 1280 / 720,
+        fit: 'cover',
+        imageAlt: 'Posiflex and Rugtek exhibition stall 3D design'
+      },
+      {
+        id: 'posiflex-kiosk-panel',
+        image: 'assets/expo-exhibition/posiflex-kiosk-panel.jpg',
+        title: 'EK & JK Kiosk Print Panel',
+        subtitle: 'Large-format exhibition wall graphic for F&B kiosks',
+        aspect: 1600 / 1280,
+        fit: 'cover',
+        imageAlt: 'Large-format exhibition print panel for Posiflex EK and JK kiosks'
+      },
+      {
+        id: 'posiflex-modular-booth-6x3',
+        image: 'assets/expo-exhibition/posiflex-modular-booth-6x3.jpg',
+        title: '6m × 3m Modular Booth',
+        subtitle: 'Dimensioned 3D stall elevation & AI checkout layout',
+        aspect: 1600 / 900,
+        fit: 'cover',
+        imageAlt: 'Dimensioned 6m by 3m Posiflex modular exhibition booth mockup'
+      },
+      {
+        id: 'posiflex-b1-wall-layout',
+        image: 'assets/expo-exhibition/posiflex-b1-wall-layout.jpg',
+        title: 'B1 Stall Wall Layout',
+        subtitle: 'Angled expo booth wall graphics & peripheral zones',
+        aspect: 1080 / 721,
+        fit: 'contain',
+        bg: '#FFFFFF',
+        pad: '8px',
+        imageAlt: 'Posiflex B1 exhibition stall wall layout mockup'
+      },
+      {
+        id: 'posiflex-pos-lineup-panel',
+        image: 'assets/expo-exhibition/posiflex-pos-lineup-panel.jpg',
+        title: 'POS Lineup Print Panel',
+        subtitle: 'Large-format graphic for BT, GT & KDS product series',
+        aspect: 1600 / 959,
+        fit: 'cover',
+        imageAlt: 'Large-format exhibition print panel showcasing Posiflex BT, GT, and KDS series'
+      },
+      {
+        id: 'posiflex-corner-stall',
+        image: 'assets/expo-exhibition/posiflex-corner-stall.jpg',
+        title: 'Compact Corner Stall',
+        subtitle: '3D walk-in retail & hospitality trade show booth',
+        aspect: 1,
+        fit: 'cover',
+        imageAlt: 'Posiflex compact corner trade show stall 3D render'
+      },
+      {
+        id: 'posiflex-36ft-booth-panorama',
+        image: 'assets/expo-exhibition/posiflex-36ft-booth-panorama.jpg',
+        title: '36ft × 10ft Booth Elevation',
+        subtitle: 'Panoramic exhibition stall blueprint & spatial zoning',
+        aspect: 1512 / 423,
+        fit: 'contain',
+        bg: '#FFFFFF',
+        pad: '16px',
+        imageAlt: 'Panoramic 36ft by 10ft Posiflex exhibition booth elevation mockup'
+      }
+    ];
+
+    function initDesignLightbox() {
+      const overlay = document.getElementById('design-lightbox');
+      const stage = document.getElementById('lb-stage');
+      const frame = document.getElementById('lb-frame');
+      const img = document.getElementById('lb-img');
+      const chapterEl = document.getElementById('lb-chapter');
+      const counterEl = document.getElementById('lb-counter');
+      const titleEl = document.getElementById('lb-title');
+      const subtitleEl = document.getElementById('lb-subtitle');
+      const closeBtn = document.getElementById('lb-close');
+      const zoomBtn = document.getElementById('lb-zoom');
+      const zoomLabel = document.getElementById('lb-zoom-label');
+      const prevBtn = document.getElementById('lb-prev');
+      const nextBtn = document.getElementById('lb-next');
+      const prevBtnM = document.getElementById('lb-prev-m');
+      const nextBtnM = document.getElementById('lb-next-m');
+      if (!overlay || !img || !frame) return null;
+
+      let state = { items: [], index: 0, label: '', onStep: null, onClose: null, zoomed: false, open: false };
+
+      function setZoom(flag) {
+        state.zoomed = Boolean(flag);
+        zoomBtn?.setAttribute('aria-pressed', String(state.zoomed));
+        if (zoomLabel) zoomLabel.textContent = state.zoomed ? 'Fit' : 'Zoom';
+        img.classList.toggle('is-zoomed', state.zoomed);
+        if (state.zoomed) {
+          stage?.classList.remove('items-center', 'justify-center');
+          stage?.classList.add('items-start', 'justify-start');
+        } else {
+          stage?.classList.add('items-center', 'justify-center');
+          stage?.classList.remove('items-start', 'justify-start');
+          if (stage) {
+            stage.scrollTop = 0;
+            stage.scrollLeft = 0;
+          }
+        }
+      }
+
+      function render() {
+        const item = state.items[state.index];
+        if (!item) return;
+        const pad = (n) => String(n).padStart(2, '0');
+        chapterEl.textContent = state.label;
+        counterEl.textContent = `${pad(state.index + 1)} / ${pad(state.items.length)}`;
+        titleEl.textContent = item.title || '';
+        subtitleEl.textContent = item.subtitle || item.caption || '';
+        subtitleEl.style.display = subtitleEl.textContent ? 'block' : 'none';
+        frame.style.background = item.bg || '#0d0d0f';
+        frame.style.padding = item.bg ? '14px' : '0px';
+        img.src = item.image;
+        img.alt = item.imageAlt || item.alt || item.title || '';
+        setZoom(false);
+      }
+
+      function open({ items, index = 0, label = '', onStep = null, onClose = null }) {
+        if (!Array.isArray(items) || !items.length) return;
+        state = {
+          items,
+          index: ((index % items.length) + items.length) % items.length,
+          label,
+          onStep,
+          onClose,
+          zoomed: false,
+          open: true
+        };
+        render();
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          overlay.classList.add('is-open');
+          closeBtn?.focus({ preventScroll: true });
+        });
+      }
+
+      function close() {
+        if (!state.open) return;
+        state.open = false;
+        overlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+        const cb = state.onClose;
+        setTimeout(() => {
+          if (!state.open) {
+            setZoom(false);
+          }
+        }, 280);
+        cb?.();
+      }
+
+      function step(delta) {
+        if (!state.open || state.items.length < 2) return;
+        state.index = ((state.index + delta) % state.items.length + state.items.length) % state.items.length;
+        render();
+        state.onStep?.(state.index);
+      }
+
+      closeBtn?.addEventListener('click', close);
+      zoomBtn?.addEventListener('click', () => setZoom(!state.zoomed));
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setZoom(!state.zoomed);
+      });
+      prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
+      nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); step(1); });
+      prevBtnM?.addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
+      nextBtnM?.addEventListener('click', (e) => { e.stopPropagation(); step(1); });
+      stage?.addEventListener('click', (e) => {
+        if (e.target === stage) close();
+      });
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) close();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!state.open) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          close();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          step(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          step(-1);
+        }
+      });
+
+      return { open, close };
+    }
+
+    function initWorksShowcase() {
+      const socialEl = document.getElementById('social-media-carousel');
+      const magEl = document.getElementById('magazine-orbit-carousel');
+      const expoEl = document.getElementById('expo-spatial-carousel');
+      const lightbox = initDesignLightbox();
+
+      if (socialEl) {
+        window.socialMediaCarouselInstance = initCurvedLensCarousel(socialEl, {
+          slides: SOCIAL_MEDIA_SLIDES,
+          label: '01 · Social Media Designs',
+          hint: 'Click center to view · Drag to wander',
+          bend: 0.55,
+          background: '#0e0e10',
+          ink: '#f3ede4',
+          height: 'min(78svh, 640px)',
+          onSelect: (index) => {
+            const inst = window.socialMediaCarouselInstance;
+            lightbox?.open({
+              items: SOCIAL_MEDIA_SLIDES,
+              index,
+              label: '01 · Social Media Designs',
+              onStep: (i) => inst?.goToIndex(i)
+            });
+          }
+        });
+      }
+
+      if (magEl) {
+        window.magazineOrbitCarouselInstance = initOrbitCarousel(magEl, {
+          items: MAGAZINE_ITEMS,
+          interval: 4000,
+          label: '02 · Magazine Designs',
+          hint: 'Click front cover to inspect',
+          onSelect: (index) => {
+            const inst = window.magazineOrbitCarouselInstance;
+            inst?.setExternalPause(true);
+            lightbox?.open({
+              items: MAGAZINE_ITEMS,
+              index,
+              label: '02 · Magazine Designs',
+              onStep: (i) => inst?.goToItem(i),
+              onClose: () => inst?.setExternalPause(false)
+            });
+          }
+        });
+      }
+
+      if (expoEl) {
+        window.expoSpatialCarouselInstance = initSpatialCardCarousel(expoEl, {
+          items: EXPO_ITEMS,
+          theme: 'dark',
+          autoPlay: true,
+          interval: 2600,
+          pauseOnHover: true,
+          label: '03 · Expo Designs',
+          hint: 'Click center to view · Drag or arrows',
+          onSelect: (index) => {
+            const inst = window.expoSpatialCarouselInstance;
+            inst?.setExternalPause(true);
+            lightbox?.open({
+              items: EXPO_ITEMS,
+              index,
+              label: '03 · Expo Designs',
+              onStep: (i) => inst?.selectIndex(i),
+              onClose: () => inst?.setExternalPause(false)
+            });
           }
         });
       }
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startCarousel);
+      document.addEventListener('DOMContentLoaded', initWorksShowcase);
     } else {
-      startCarousel();
-    }
-  </script>
-
-  <!-- WorksWheel 3D Drum Reel Initialization -->
-  <script type="module">
-    import { initWorksWheel, DEFAULT_WORKS } from './works-wheel.js';
-
-    function startWorksWheel() {
-      const container = document.getElementById('works-wheel-container');
-      if (container) {
-        const wheelInstance = initWorksWheel(container, {
-          items: DEFAULT_WORKS,
-          label: "Works '26",
-          action: "View",
-          onSelect: (index, item) => {
-            if (window.openProjectModal) {
-              window.openProjectModal(item);
-            }
-          }
-        });
-        window.worksWheelInstance = wheelInstance;
-
-        const prevBtn = document.getElementById('works-wheel-prev-btn');
-        const nextBtn = document.getElementById('works-wheel-next-btn');
-        if (prevBtn) prevBtn.addEventListener('click', () => wheelInstance.prev());
-        if (nextBtn) nextBtn.addEventListener('click', () => wheelInstance.next());
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', startWorksWheel);
-    } else {
-      startWorksWheel();
+      initWorksShowcase();
     }
   </script>
   <script type="module" src="./scroll-expand-media.js"></script>
