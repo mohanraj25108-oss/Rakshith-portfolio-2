@@ -552,7 +552,7 @@ const SPATIAL_STYLES = `
 }
 @media (max-width: 1023px) {
   .scc-root {
-    height: 660px;
+    height: 580px;
   }
   .scc-card {
     width: 400px;
@@ -560,7 +560,7 @@ const SPATIAL_STYLES = `
 }
 @media (max-width: 639px) {
   .scc-root {
-    height: 560px;
+    height: 460px;
   }
   .scc-card {
     width: 260px;
@@ -570,27 +570,35 @@ const SPATIAL_STYLES = `
   }
   .scc-hud {
     align-items: center;
+    gap: 0.5rem;
   }
   .scc-caption {
-    max-width: 44%;
+    max-width: 42%;
+  }
+  .scc-caption-title {
+    font-size: 0.92rem;
   }
   .scc-caption-sub {
     display: none;
   }
+  .scc-controls {
+    gap: 0.45rem;
+  }
   .scc-btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
   }
   .scc-view-btn {
-    height: 38px;
-    padding: 0 0.75rem;
+    height: 36px;
+    padding: 0 0.65rem;
     font-size: 10px;
   }
   .scc-view-btn span {
     display: none;
   }
   .scc-counter {
-    min-width: 3.4rem;
+    min-width: 3rem;
+    font-size: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

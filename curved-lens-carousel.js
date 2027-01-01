@@ -111,6 +111,7 @@ const CLC_STYLES = `
 .clc-view-btn:focus-visible{outline:2px solid var(--clc-ink);outline-offset:3px}
 .clc-view-btn svg{width:14px;height:14px}
 @media (max-width:640px){.clc-view-btn{height:46px;padding:0 14px}.clc-view-btn span{display:none}}
+@media (max-width:480px){.clc-bar{display:none}.clc-btn{width:40px;height:40px}.clc-view-btn{height:40px;padding:0 12px}.clc-btns{gap:8px}}
 .clc-fallback{position:absolute;left:50%;top:46%;width:min(62vw,340px);aspect-ratio:4/5;transform:translate(-50%,-50%);object-fit:cover;border-radius:14px;max-width:none;box-shadow:0 24px 60px -20px rgba(0,0,0,.75)}
 @media (max-width:640px){.clc-copy{max-width:calc(100% - 40px);bottom:92px}.clc-title{font-size:clamp(30px,8vw,44px)}.clc-ctl{flex-direction:row;align-items:center;left:20px;right:20px;justify-content:space-between}.clc-bar{width:88px}.clc-top span{display:none}}
 @media (prefers-reduced-motion:reduce){.clc-ch,.clc-cap,.clc-bar>span,.clc-btn{transition:opacity .2s ease}.clc-ch{transform:none}.clc-cap{transform:none}}

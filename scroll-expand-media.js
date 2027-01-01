@@ -29,11 +29,15 @@ export function initScrollExpandMedia() {
     const startW = isMobile ? 280 : 300;
     const startH = isMobile ? 360 : 400;
 
-    // Fully expanded size matching the image aspect ratio (1024 / 546)
+    // Fully expanded size matching the image aspect ratio on tablet/desktop,
+    // with a comfortable minimum height on phones so all bio text & buttons stay visible.
     const maxWByViewport = window.innerWidth * 0.94;
     const maxWByHeight = (window.innerHeight * 0.86) * ASPECT_RATIO;
     const endW = Math.min(maxWByViewport, maxWByHeight);
-    const endH = endW / ASPECT_RATIO;
+    const naturalEndH = endW / ASPECT_RATIO;
+    const endH = isMobile
+      ? Math.max(naturalEndH, Math.min(window.innerHeight * 0.78, 560))
+      : naturalEndH;
 
     const currentW = startW + progress * (endW - startW);
     const currentH = startH + progress * (endH - startH);

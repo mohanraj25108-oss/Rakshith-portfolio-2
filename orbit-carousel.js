@@ -80,6 +80,7 @@ const ORBIT_STYLES = `
 .orbit-meta{font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0.16em;color:#737373;min-width:4.5rem;text-align:center}
 @media (max-width:1023px){.orbit-stage{height:27.5rem}}
 @media (max-width:640px){.orbit-stage{height:21rem}.orbit-tray{padding:2.25rem 0.75rem 1.75rem}.orbit-top span{display:none}.orbit-view-btn{padding:0 0.85rem;font-size:10px}}
+@media (max-width:420px){.orbit-controls{gap:0.5rem}.orbit-btn{width:2.35rem;height:2.35rem}.orbit-view-btn{height:2.35rem;padding:0 0.75rem}.orbit-meta{min-width:3.5rem}}
 @media (prefers-reduced-motion:reduce){.orbit-ring,.orbit-card,.orbit-card img,.orbit-expand-badge,.orbit-btn,.orbit-view-btn,.orbit-btn svg{transition:none !important}}
 `;
 

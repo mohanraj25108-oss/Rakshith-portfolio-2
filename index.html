@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>RAKSHIFLEX — Monochrome Editorial Developer & Designer Portfolio</title>
+  <title>RAKSHSTUDIO — Monochrome Editorial Developer & Designer Portfolio</title>
   <meta name="description" content="Portfolio of Rakshith (RAKSHIFLEX), a talented designer & developer specializing in UI/UX, Web Design, Landing Pages, Figma, and Full-Stack Development.">
   
   <!-- Tailwind CSS v3 with Plugins -->
@@ -127,8 +127,8 @@
       }
       .exp-panel {
         width: 100% !important;
-        padding-top: 4.5rem !important;
-        padding-bottom: 4.5rem !important;
+        padding-top: 3.5rem !important;
+        padding-bottom: 3.5rem !important;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
       .exp-panel:last-child {
@@ -428,6 +428,12 @@
       user-select: none;
       -webkit-user-drag: none;
     }
+    @media (max-width: 639px) {
+      #lb-img {
+        max-width: 94vw;
+        max-height: 66vh;
+      }
+    }
     #lb-img.is-zoomed {
       max-width: none;
       max-height: none;
@@ -452,21 +458,21 @@
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- BEGIN: Navigation Header -->
-  <header class="relative z-40 bg-[#FAFAFA] transition-all duration-300 w-full pt-6 pb-4 px-6 md:px-14 max-w-[1400px] mx-auto flex items-center justify-between" data-purpose="site-navigation">
+  <header class="relative z-40 bg-[#FAFAFA] transition-all duration-300 w-full pt-5 pb-4 px-4 sm:px-6 lg:px-14 max-w-[1400px] mx-auto flex items-center justify-between gap-2" data-purpose="site-navigation">
     <!-- Brand Wordmark -->
-    <a class="group font-extrabold text-xl tracking-tight text-black flex items-center" href="#home">
-      <span>RAKSHIFLEX</span>
+    <a class="group font-extrabold text-lg sm:text-xl tracking-tight text-black flex items-center shrink-0" href="#home">
+      <span><span class="text-[#DC2626]">RAKSH</span><span class="text-black">STUDIO</span></span>
       <span class="inline-block w-2 h-2 bg-black rounded-full ml-1 transition-transform group-hover:scale-150 duration-200"></span>
     </a>
 
-    <!-- Center Navigation Links (Pill with no unwanted wrapping) -->
-    <nav class="hidden md:flex items-center gap-1 p-1 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm text-xs font-semibold tracking-wider text-neutral-600">
-      <a id="nav-home" class="nav-link px-4 py-2 rounded-full border border-neutral-300 text-black hover:border-black transition whitespace-nowrap" href="#home">HOME</a>
-      <a id="nav-about" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#about">ABOUT ME</a>
-      <a id="nav-experience" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#experience">EXPERIENCE</a>
-      <a id="nav-projects" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#projects">PROJECTS</a>
-      <a id="nav-services" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#services">SERVICES</a>
-      <a id="nav-contact" class="nav-link px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#contact">CONTACT</a>
+    <!-- Center Navigation Links (Pill with no unwanted wrapping; drawer used below lg for clean iPad portrait spacing) -->
+    <nav class="hidden lg:flex items-center gap-1 p-1 bg-white/95 border border-[#E2E2E2] rounded-full shadow-sm text-xs font-semibold tracking-wider text-neutral-600">
+      <a id="nav-home" class="nav-link px-3.5 xl:px-4 py-2 rounded-full border border-neutral-300 text-black hover:border-black transition whitespace-nowrap" href="#home">HOME</a>
+      <a id="nav-about" class="nav-link px-3.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#about">ABOUT ME</a>
+      <a id="nav-experience" class="nav-link px-3.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#experience">EXPERIENCE</a>
+      <a id="nav-projects" class="nav-link px-3.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#projects">PROJECTS</a>
+      <a id="nav-services" class="nav-link px-3.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#services">SERVICES</a>
+      <a id="nav-contact" class="nav-link px-3.5 xl:px-4 py-2 rounded-full border border-transparent hover:border-neutral-200 hover:text-black transition whitespace-nowrap" href="#contact">CONTACT</a>
     </nav>
 
     <!-- Right Social & Menu Links -->
@@ -481,8 +487,8 @@
         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8.84 10.835h-1.965v-1.859h2.012c.46 0 .887.082 1.076.271.224.224.307.523.307.83 0 .353-.107.613-.354.781-.248.167-.613-.023-1.076-.023zm.178 1.698h-2.143v2.212h2.106c.507 0 .919-.094 1.155-.283.236-.189.365-.495.365-.907 0-.707-.495-1.022-1.483-1.022zM20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zm-5.417 5.654h3.586v1.119h-3.586V7.654zm-2.55 6.953c-.196.462-.478.841-.843 1.137-.365.296-.808.51-1.326.643-.519.132-1.087.199-1.706.199H5V7.163h3.884c.859 0 1.552.177 2.078.532.526.354.789.946.789 1.775 0 .48-.122.885-.365 1.213-.244.329-.599.585-1.064.769.63.177 1.11.487 1.441.931.331.444.497.997.497 1.658 0 .201-.03.384-.077.566h-.001l.351-.001zm6.817-1.494h-4.786c.032.633.218 1.097.556 1.391.338.295.774.442 1.309.442.456 0 .828-.102 1.116-.306.288-.204.462-.43.524-.678h1.594c-.26.788-.687 1.374-1.281 1.758-.594.384-1.298.576-2.111.576-.552 0-1.05-.091-1.495-.273a3.22 3.22 0 01-1.137-.771 3.45 3.45 0 01-.723-1.189 4.35 4.35 0 01-.252-1.519c0-.553.084-1.062.253-1.529a3.52 3.52 0 01.737-1.201c.322-.338.711-.601 1.168-.79a3.78 3.78 0 011.51-.284c.585 0 1.1.113 1.545.34a3.17 3.17 0 011.106.912c.295.382.51.816.645 1.303.135.487.185.996.15 1.527l-2.02-.009zm-2.423-2.507c-.424 0-.772.126-1.044.379-.272.253-.436.609-.491 1.067h3.076c-.032-.478-.193-.84-.482-1.084-.29-.244-.643-.362-1.059-.362z"/></svg>
       </a>
 
-      <!-- Mobile Hamburger Button -->
-      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Menu" class="md:hidden w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 ml-1">
+      <!-- Mobile / Tablet Hamburger Button -->
+      <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Menu" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center hover:bg-neutral-100 transition text-neutral-700 ml-0.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg>
       </button>
     </div>
@@ -493,7 +499,7 @@
     <div id="mobile-drawer-content" class="w-4/5 max-w-sm bg-white h-full p-8 flex flex-col justify-between transform translate-x-full transition-transform duration-300 shadow-2xl">
       <div>
         <div class="flex items-center justify-between pb-6 border-b border-neutral-200">
-          <span class="font-extrabold text-lg tracking-tight">RAKSHIFLEX•</span>
+          <span class="font-extrabold text-lg tracking-tight"><span class="text-[#DC2626]">RAKSH</span><span class="text-black">STUDIO</span>•</span>
           <button onclick="toggleMobileMenu()" class="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-700 hover:border-black">
             ✕
           </button>
@@ -516,10 +522,10 @@
   <!-- END: Navigation -->
 
   <!-- BEGIN: Hero Section -->
-  <main class="relative max-w-[1400px] mx-auto px-6 md:px-14 pt-6 md:pt-12 pb-12 md:pb-0 overflow-hidden" data-purpose="hero-section" id="home">
+  <main class="relative max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-14 pt-6 md:pt-12 pb-12 md:pb-0 overflow-hidden" data-purpose="hero-section" id="home">
     <!-- Big Title Header -->
     <div class="text-center w-full mb-2 sm:mb-4 md:mb-6 relative z-0 select-none">
-      <h1 id="hero-title" class="text-[9.5vw] md:text-[7.2rem] lg:text-[8.8rem] xl:text-[9.5rem] font-extrabold uppercase leading-[0.85] tracking-tight">
+      <h1 id="hero-title" class="text-[11vw] sm:text-[10.5vw] md:text-[5.2rem] lg:text-[7.6rem] xl:text-[9.5rem] font-extrabold uppercase leading-[0.85] tracking-tight">
         <span class="block">
           <span class="text-[#DC2626]">EXPLORE MY</span>
         </span>
@@ -626,37 +632,37 @@
               <!-- Minimal Aesthetic About Info - Perimeter Layout with Empty Center -->
               <div
                 id="sem-media-content"
-                class="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-7 md:p-9 pointer-events-none opacity-0 transition-all duration-300 select-none"
+                class="absolute inset-0 z-20 flex flex-col justify-between p-4 sm:p-7 md:p-9 overflow-y-auto no-scrollbar pointer-events-none opacity-0 transition-all duration-300 select-none"
               >
                 <!-- Top Perimeter: Refined Monochrome Headline -->
-                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-white/10 pb-3">
-                  <h3 class="text-xs sm:text-sm md:text-base font-extrabold uppercase tracking-tight text-white max-w-xl">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-2 border-b border-white/10 pb-2.5 sm:pb-3">
+                  <h3 class="text-[11px] sm:text-sm md:text-base font-extrabold uppercase tracking-tight text-white max-w-xl leading-snug">
                     TRANSFORMING CREATIVE IDEAS INTO POWERFUL VISUAL EXPERIENCES
                   </h3>
-                  <span class="text-[10px] font-mono tracking-wider uppercase text-neutral-400 shrink-0">
+                  <span class="text-[9px] sm:text-[10px] font-mono tracking-wider uppercase text-neutral-400 shrink-0">
                     BASED IN INDIA &bull; WORLDWIDE
                   </span>
                 </div>
 
                 <!-- Center Zone: COMPLETELY OPEN & EMPTY - 100% unobscured view of artwork -->
-                <div class="flex-1 pointer-events-none min-h-[140px] md:min-h-[200px]"></div>
+                <div class="flex-1 pointer-events-none min-h-[80px] sm:min-h-[140px] md:min-h-[200px]"></div>
 
-                <!-- Bottom Perimeter: Disciplines, About Summary & Monochrome CTAs -->
-                <div class="pt-3 border-t border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <!-- Bottom Perimeter: Disciplines, About Summary & Action CTAs -->
+                <div class="pt-2.5 sm:pt-3 border-t border-white/10 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
                   <!-- About Me Summary & Disciplines -->
-                  <div class="max-w-xl space-y-2">
-                    <div class="flex items-center gap-2.5">
-                      <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-300">DISCIPLINE &amp; CRAFT</span>
-                      <div class="h-px bg-white/15 w-6"></div>
-                      <span class="text-[10px] font-mono tracking-widest uppercase text-neutral-400">GRAPHIC DESIGN &bull; VIDEO EDITING &bull; VISUAL STORYTELLING</span>
+                  <div class="max-w-xl space-y-1.5 sm:space-y-2">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-neutral-300">DISCIPLINE &amp; CRAFT</span>
+                      <div class="hidden sm:block h-px bg-white/15 w-6"></div>
+                      <span class="text-[9px] sm:text-[10px] font-mono tracking-widest uppercase text-neutral-400">GRAPHIC DESIGN &bull; VIDEO EDITING &bull; VISUAL STORYTELLING</span>
                     </div>
-                    <p class="text-xs sm:text-[12px] font-medium leading-relaxed tracking-wider uppercase text-neutral-300">
+                    <p class="text-[10px] sm:text-[12px] font-medium leading-relaxed tracking-wider uppercase text-neutral-300">
                       I'M A CREATIVE PROFESSIONAL WITH OVER 5 YEARS OF EXPERIENCE IN GRAPHIC DESIGN, VIDEO EDITING AND CONTENT DEVELOPMENT. I TURN IDEAS INTO MEANINGFUL VISUAL STORIES THROUGH CREATIVE THINKING, DESIGN PRECISION AND A PASSION FOR CRAFTING IMPACTFUL EXPERIENCES.
                     </p>
                   </div>
 
-                  <!-- Monochrome Action Buttons -->
-                  <div class="flex items-center gap-3 shrink-0 pt-1 md:pt-0">
+                  <!-- Action Buttons -->
+                  <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0 pt-1 md:pt-0">
                     <a href="javascript:void(0)" onclick="openContactModal()" class="pointer-events-auto px-5 py-2.5 rounded-full bg-[#DC2626] text-white hover:bg-[#B91C1C] text-xs font-bold tracking-wider uppercase transition-all duration-200 inline-flex items-center gap-2">
                       <span>GET IN TOUCH</span>
                       <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -775,7 +781,7 @@
               <div class="exp-reveal exp-reveal-d1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-white/15 bg-white/[0.04] text-[10px] font-semibold tracking-widest uppercase text-neutral-300 mb-6">
                 <span>WORK JOURNEY</span>
               </div>
-              <h2 class="exp-reveal exp-reveal-d2 text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] xl:text-9xl font-black uppercase tracking-tight text-white leading-[0.88] mb-7 sm:mb-8">
+              <h2 class="exp-reveal exp-reveal-d2 text-4xl sm:text-7xl md:text-8xl lg:text-[7.5rem] xl:text-9xl font-black uppercase tracking-tight text-white leading-[0.88] mb-6 sm:mb-8">
                 WHERE<br>I'VE BEEN
               </h2>
               <p class="exp-reveal exp-reveal-d3 text-base sm:text-lg md:text-xl text-neutral-300 leading-relaxed max-w-xl font-normal mb-10">
@@ -1053,7 +1059,7 @@
   <!-- END: Work Journey Section -->
 
   <!-- BEGIN: Works / Portfolio Showcase Section (3 Independent Chapters) -->
-  <section class="max-w-[1400px] mx-auto px-6 md:px-14 py-20 md:py-28 space-y-24 md:space-y-32" data-purpose="works-showcase" id="projects">
+  <section class="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-14 py-16 md:py-24 space-y-20 md:space-y-32" data-purpose="works-showcase" id="projects">
 
     <!-- Showcase Intro Header -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-neutral-200 pb-8">
@@ -1320,12 +1326,12 @@
   <!-- END: Services Section -->
 
   <!-- BEGIN: Contact / Let's Talk Footer -->
-  <footer class="w-full bg-[#0D0D0D] text-white pt-20 pb-12 mt-12" data-purpose="footer-section" id="contact">
-    <div class="max-w-[1400px] mx-auto px-6 md:px-14 flex flex-col items-center">
+  <footer class="w-full bg-[#0D0D0D] text-white pt-16 sm:pt-20 pb-10 sm:pb-12 mt-12" data-purpose="footer-section" id="contact">
+    <div class="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-14 flex flex-col items-center">
       
       <!-- Metallic Callout Headline -->
       <div class="w-full text-center py-6 md:py-10">
-        <h2 class="text-[12vw] md:text-[8rem] lg:text-[10rem] font-black uppercase leading-none tracking-tight footer-metallic-title select-none cursor-pointer" onclick="openContactModal()">
+        <h2 class="text-[13vw] sm:text-[11vw] md:text-[7rem] lg:text-[10rem] font-black uppercase leading-none tracking-tight footer-metallic-title select-none cursor-pointer" onclick="openContactModal()">
           LET'S TALK
         </h2>
       </div>
@@ -1420,45 +1426,55 @@
     </div>
   </div>
 
-  <!-- MODAL: Contact Form Modal -->
-  <div id="contact-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
-    <div id="contact-modal-card" class="bg-white rounded-3xl max-w-lg w-full p-6 md:p-8 shadow-2xl transform scale-95 transition-transform duration-300">
-      <div class="flex justify-between items-center border-b border-neutral-200 pb-4 mb-6">
+  <!-- MODAL: Contact Details Modal -->
+  <div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" onclick="if(event.target === this) closeContactModal()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+    <div id="contact-modal-card" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl transform scale-95 transition-transform duration-300">
+      <div class="flex justify-between items-start border-b border-neutral-200 pb-4 mb-6">
         <div>
-          <span class="text-[10px] font-bold tracking-widest uppercase text-neutral-400">START A CONVERSATION</span>
-          <h3 class="text-xl font-black uppercase text-neutral-900">LET'S BUILD SOMETHING</h3>
+          <span class="text-[10px] font-bold tracking-widest uppercase text-[#DC2626]">GET IN TOUCH</span>
+          <h3 id="contact-modal-title" class="text-xl font-black uppercase text-neutral-900 mt-0.5">CONTACT DETAILS</h3>
         </div>
-        <button onclick="closeContactModal()" class="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-600 hover:border-black hover:text-black">✕</button>
+        <button type="button" onclick="closeContactModal()" class="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center text-neutral-600 hover:border-black hover:text-black transition" aria-label="Close contact details">✕</button>
       </div>
-      
-      <form id="contact-form" onsubmit="submitContactForm(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Your Name</label>
-          <input type="text" id="contact-name" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm">
+
+      <div class="space-y-3.5">
+        <!-- Phone Number -->
+        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl border border-neutral-200 bg-neutral-50">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center text-neutral-800 shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-bold tracking-widest uppercase text-neutral-400">PHONE</span>
+              <a href="tel:+919538080120" class="block text-sm sm:text-base font-bold text-neutral-900 hover:text-[#DC2626] transition truncate">+91 9538080120</a>
+            </div>
+          </div>
+          <button type="button" onclick="copyContactValue('+91 9538080120', 'Phone number')" class="shrink-0 px-3 py-1.5 rounded-full border border-neutral-300 bg-white text-[10px] font-bold tracking-wider uppercase text-neutral-700 hover:border-black hover:text-black transition">Copy</button>
         </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Email Address</label>
-          <input type="email" id="contact-email" required placeholder="john@company.com" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm">
+
+        <!-- Gmail ID -->
+        <div class="flex items-center justify-between gap-3 p-4 rounded-2xl border border-neutral-200 bg-neutral-50">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="w-10 h-10 rounded-full bg-white border border-neutral-200 flex items-center justify-center text-neutral-800 shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+            </span>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-bold tracking-widest uppercase text-neutral-400">GMAIL</span>
+              <a href="mailto:rakshith3601@gmail.com" class="block text-sm sm:text-base font-bold text-neutral-900 hover:text-[#DC2626] transition truncate">rakshith3601@gmail.com</a>
+            </div>
+          </div>
+          <button type="button" onclick="copyContactValue('rakshith3601@gmail.com', 'Gmail ID')" class="shrink-0 px-3 py-1.5 rounded-full border border-neutral-300 bg-white text-[10px] font-bold tracking-wider uppercase text-neutral-700 hover:border-black hover:text-black transition">Copy</button>
         </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Service Required</label>
-          <select id="contact-service" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm bg-white">
-            <option value="Graphic Design">Graphic Design</option>
-            <option value="Branding & Visual Identity">Branding & Visual Identity</option>
-            <option value="Video Editing">Video Editing</option>
-            <option value="Creative Content Development">Creative Content Development</option>
-            <option value="Social Media Creatives">Social Media Creatives</option>
-            <option value="Other / Full Project">Other / Full Project</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1">Message</label>
-          <textarea id="contact-message" rows="3" required placeholder="Tell me about your project, goals, and timeline..." class="w-full px-4 py-2 rounded-xl border border-neutral-300 focus:outline-none focus:border-black text-sm"></textarea>
-        </div>
-        <button type="submit" class="w-full py-3 bg-black text-white rounded-xl text-xs font-bold tracking-widest uppercase hover:bg-neutral-800 transition">
-          SEND MESSAGE
-        </button>
-      </form>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 mt-6">
+        <a href="tel:+919538080120" class="py-3 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-center text-xs font-bold tracking-widest uppercase transition">
+          CALL NOW
+        </a>
+        <a href="mailto:rakshith3601@gmail.com" class="py-3 rounded-full bg-black hover:bg-neutral-800 text-white text-center text-xs font-bold tracking-widest uppercase transition">
+          SEND EMAIL
+        </a>
+      </div>
     </div>
   </div>
 
@@ -1706,6 +1722,11 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const contactModal = document.getElementById('contact-modal');
+        if (contactModal && !contactModal.classList.contains('pointer-events-none')) {
+          closeContactModal();
+          return;
+        }
         const modal = document.getElementById('project-modal');
         if (modal && !modal.classList.contains('pointer-events-none')) {
           closeProjectModal();
@@ -1713,13 +1734,16 @@
       }
     });
 
-    function submitContactForm(e) {
-      e.preventDefault();
-      const name = document.getElementById('contact-name').value;
-      const service = document.getElementById('contact-service').value;
-      closeContactModal();
-      showToast(`Thank you, ${name}! Your inquiry for "${service}" has been received.`);
-      document.getElementById('contact-form').reset();
+    function copyContactValue(value, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(() => {
+          showToast(`${label} copied: ${value}`);
+        }).catch(() => {
+          showToast(`${label}: ${value}`);
+        });
+      } else {
+        showToast(`${label}: ${value}`);
+      }
     }
 
     // Cart Handlers
