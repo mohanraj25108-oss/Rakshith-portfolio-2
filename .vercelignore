@@ -1,0 +1,13 @@
+# Large archives and source assets not needed on Vercel CDN
+extracted_zip/
+extracted/
+Landing Page Assest/
+*.zip
+scratch_box.png
+
+# Local tooling, dev server, and reference source files
+.agents/
+scripts/
+server.js
+*.tsx
+README.md
